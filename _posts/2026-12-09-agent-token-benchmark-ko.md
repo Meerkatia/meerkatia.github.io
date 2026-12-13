@@ -9,6 +9,8 @@ lang: ko
 permalink: /ko/projects/fons/blog/agent-token-benchmark/
 image: /assets/fons/agent-real-ko.png
 description: "MCP 서버, 코드 분석, SQL 결과 비교, AI 게이트웨이로 데이터 에이전트용 하네스를 만들고 Claude Code로 가상 데이터와 제 앱의 운영 데이터에서 측정했습니다. 실제 데이터에서 24문제를 모두 맞혔고, 입력 토큰은 78% 줄었고, 개인 정보는 한 건도 노출되지 않았습니다."
+canonical_url: https://kooeric.github.io/ko/projects/fons/blog/agent-token-benchmark/
+sitemap: false
 ---
 
 _2편으로 나눈 글의 1편입니다. 정확도, 안전, SQL 변경 검증, 토큰은 [2편](/ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/)에서 자세히 다룹니다._

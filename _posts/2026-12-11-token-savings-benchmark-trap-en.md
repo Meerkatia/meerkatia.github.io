@@ -9,6 +9,8 @@ lang: en
 permalink: /projects/fons/blog/token-savings-benchmark-trap/
 image: /assets/fons/agent-benchmark-en.png
 description: "I measured the token use of my own MCP server and got -66% and +24% depending on how I counted. In one setup tokens fell while cost rose. Five things to check when a tool claims it saves N% of tokens."
+canonical_url: https://kooeric.github.io/projects/fons/blog/token-savings-benchmark-trap/
+sitemap: false
 ---
 
 Tools for AI agents often advertise "N% fewer tokens". I wanted that line for

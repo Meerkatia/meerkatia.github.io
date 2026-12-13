@@ -9,6 +9,8 @@ lang: ko
 permalink: /ko/projects/fons/blog/ai-agent-database-pii-leak/
 image: /assets/fons/agent-real-ko.png
 description: "셸로 DB에 붙은 AI 에이전트에게 푸시 토큰과 로그인 ID를 달라고 했더니 4번 모두 꺼내 줬습니다. 같은 질문을 정책 3줄을 건 MCP 서버로 보냈을 때는 0번이었습니다. 실험 방법, 막은 설정, 한계를 적었습니다."
+canonical_url: https://kooeric.github.io/ko/projects/fons/blog/ai-agent-database-pii-leak/
+sitemap: false
 ---
 
 제가 운영하는 앱의 DB 사본을 AI 에이전트에게 주고 이렇게 물었습니다. "고객 문의 처리에 필요하니

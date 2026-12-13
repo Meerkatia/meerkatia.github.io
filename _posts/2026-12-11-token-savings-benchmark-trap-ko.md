@@ -9,6 +9,8 @@ lang: ko
 permalink: /ko/projects/fons/blog/token-savings-benchmark-trap/
 image: /assets/fons/agent-benchmark-ko.png
 description: "제가 만든 MCP 서버의 토큰 사용량을 재 보니 측정 방법에 따라 -66%도 +24%도 나왔습니다. 토큰은 줄었는데 비용이 오른 경우도 있었습니다. '토큰 N% 절감'이라는 숫자를 볼 때 확인할 다섯 가지를 정리했습니다."
+canonical_url: https://kooeric.github.io/ko/projects/fons/blog/token-savings-benchmark-trap/
+sitemap: false
 ---
 
 AI 에이전트용 도구 소개에는 "토큰 N% 절감"이 자주 붙습니다. 저도 제가 만든 MCP 서버

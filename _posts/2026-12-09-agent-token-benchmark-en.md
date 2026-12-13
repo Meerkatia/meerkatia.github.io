@@ -9,6 +9,8 @@ lang: en
 permalink: /projects/fons/blog/agent-token-benchmark/
 image: /assets/fons/agent-real-en.png
 description: "How I built a harness for an AI data agent (an MCP server, a code map, a SQL result diff and an AI gateway) and tested it with Claude Code on synthetic data and on my own app's production data: 24 of 24 correct, 78% fewer input tokens, no personal data leaked."
+canonical_url: https://kooeric.github.io/projects/fons/blog/agent-token-benchmark/
+sitemap: false
 ---
 
 _Part 1 of 2. [Part 2](/projects/fons/blog/ai-agent-accuracy-safety-tokens/) covers accuracy, safety, SQL change review and tokens in detail._

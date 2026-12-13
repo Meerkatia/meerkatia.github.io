@@ -9,6 +9,8 @@ lang: en
 permalink: /projects/fons/blog/ai-agent-accuracy-safety-tokens/
 image: /assets/fons/agent-benchmark-en.png
 description: "Why a text-to-SQL agent with only a database connection got 0 of 18 definition questions right, how masking kept personal data away from it, how Libra checked SQL changes before merge, and what it took for fons to use fewer tokens than a shell."
+canonical_url: https://kooeric.github.io/projects/fons/blog/ai-agent-accuracy-safety-tokens/
+sitemap: false
 ---
 
 _Part 2 of 2. [Part 1](/projects/fons/blog/agent-token-benchmark/) covers the harness, how I measured it and the test on my own app's data._

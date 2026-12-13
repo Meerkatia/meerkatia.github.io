@@ -11,6 +11,8 @@ redirect_from:
   - /en/join-five-times-revenue/
 image: /assets/de-arsenal-social.png
 description: "A one-line LEFT JOIN quadrupled the rows and made revenue five times larger. Code review and CI passed it. A result diff on the pull request caught it."
+canonical_url: https://kooeric.github.io/projects/de-arsenal/blog/join-five-times-revenue/
+sitemap: false
 ---
 
 If you ask an AI assistant to add the return flag to an orders model, you will likely get this:

@@ -11,6 +11,8 @@ redirect_from:
   - /ko/arche-pr-impact/
 image: /assets/arche/pr-comment-ko.png
 description: "PR이 영향을 주는 SQL 컬럼을 머지 전에 리뷰어에게 알려 주는 GitHub Action입니다."
+canonical_url: https://kooeric.github.io/ko/projects/arche/blog/pr-impact/
+sitemap: false
 ---
 {% raw %}
 <p>staging 테이블의 식 하나를 바꾸는 PR을 올립니다. 원천 데이터의 금액 단위가 센트로 바뀌어서 100으로 나눕니다.</p>
