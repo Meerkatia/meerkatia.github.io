@@ -40,10 +40,11 @@ Linux와 macOS의 amd64, arm64용 빌드가 있습니다. 설치 스크립트는
 claude mcp add fons -- fons mcp
 ```
 
-Claude Code 플러그인을 설치하면 MCP 서버와 사용법을 담은 스킬이 함께 추가됩니다.
+또는 Meerkatia 마켓플레이스에서 fons 스킬을 설치하세요. Claude가 fons 명령으로 읽기 전용 조회를 합니다.
 
 ```text
-/plugin install fons --marketplace Meerkatia/fons
+/plugin marketplace add Meerkatia/skills
+/plugin install fons@meerkatia
 ```
 
 Claude Desktop, Cursor 등 다른 클라이언트 설정은 [docs/mcp.md](https://github.com/Meerkatia/fons/blob/main/docs/mcp.md)를 참고하세요.
