@@ -2,6 +2,9 @@
 line:
   en: "Meerkatia"
   ko: "Meerkatia"
+promise:
+  en: "Check what AI changed in your code and data before you trust it."
+  ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"
 intro:
   en: "Four meerkats look after your code, data and releases. Pick a building to meet your guide."
   ko: "코드와 데이터, 배포를 돌보는 네 마리의 미어캣. 건물을 눌러 담당 도구를 만나보세요."
