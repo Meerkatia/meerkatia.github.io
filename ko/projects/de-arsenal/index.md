@@ -4,7 +4,7 @@ project: de-arsenal
 lang: ko
 alt: /projects/de-arsenal/
 title: "DE Arsenal: 이어서 실행되는 데이터 파이프라인과 SQL 결과 비교"
-image: /assets/meerkatia/de-arsenal.webp
+image: /assets/launch/social/de-arsenal.png
 description: "DE Arsenal은 중간에 멈춰도 이어서 실행되는 데이터 파이프라인으로, AI가 바꾼 SQL의 결과까지 게시 전에 확인할 수 있습니다."
 ---
 

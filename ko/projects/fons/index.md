@@ -4,7 +4,7 @@ project: fons
 lang: ko
 alt: /projects/fons/
 title: "fons: 여러 데이터 소스를 SQL 한 번으로 조회하는 CLI와 MCP 서버"
-image: /assets/meerkatia/fons.webp
+image: /assets/launch/social/fons.png
 description: "fons는 데이터 소스를 한 번 등록해 두면 SQL 한 문장으로 조회하고 조인할 수 있게 해 주고, MCP로 AI 에이전트에게 읽기 전용 접근을 제공합니다."
 ---
 

@@ -4,7 +4,7 @@ project: fons
 lang: en
 alt: /ko/projects/fons/
 title: "fons: query any data source with SQL, read-only MCP for agents"
-image: /assets/meerkatia/fons.webp
+image: /assets/launch/social/fons.png
 description: "fons registers a data source once so you can query or join it in a single SQL statement, and gives AI agents read-only access over MCP."
 ---
 

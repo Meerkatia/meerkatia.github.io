@@ -29,6 +29,11 @@ layout: base
     <div class="kicker">Meerkatia / Demo 01</div>
     <h2 id="demo-title">{% if lang == "ko" %}매출이 왜 17달러 더 나왔을까요?{% else %}Why was revenue $17 too high?{% endif %}</h2>
     <p>{% if lang == "ko" %}샘플 주문에서 2번 주문이 두 번 들어갔습니다. 같은 SQL을 원본 CSV와 정리한 Parquet에 실행하고 결과를 비교했습니다.{% else %}Order 2 appeared twice in the sample. We ran the same SQL against the original CSV and cleaned Parquet files.{% endif %}</p>
+    <details>
+      <summary style="cursor:pointer">{% if lang == "ko" %}30초 영상 보기 · 실행 결과를 재구성한 영문 요약{% else %}Watch the 30-second walkthrough · illustrated run summary{% endif %}</summary>
+      <video controls playsinline preload="none" style="width:100%;max-width:960px" poster="/assets/launch/social/skills.png" src="/assets/launch/demos/sales.mp4"></video>
+      <p>{% if lang == "ko" %}Arche로 파일 2개를 분석하고 Fons로 합계를 확인했습니다. DE Arsenal에서 주문 ID 중복을 제거한 뒤 두 번 모두 3건, 159.49달러가 나왔습니다. Guardmeerkat의 샘플 코드 정적 검사에서는 발견된 문제가 없었습니다. 운영 앱 동작은 검사하지 않았습니다.{% else %}Arche mapped two files. Fons measured $176.49 across four rows. After DE Arsenal removed the duplicate ID, both runs returned three orders totaling $159.49. Guardmeerkat reported no findings in the sample code. Live behavior was outside the scan.{% endif %}</p>
+    </details>
     <div id="try-orders" hidden>
       <p>{% if lang == "ko" %}브라우저에서 샘플을 직접 계산해 보세요. 실제 도구 실행 방법은 아래 데모 코드에 있습니다.{% else %}Try the calculation here with sample data. Use the code below to run the actual tools.{% endif %}</p>
       <table>

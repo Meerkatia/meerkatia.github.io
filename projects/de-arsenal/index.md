@@ -4,7 +4,7 @@ project: de-arsenal
 lang: en
 alt: /ko/projects/de-arsenal/
 title: "DE Arsenal: resumable data pipelines and SQL result diffs"
-image: /assets/meerkatia/de-arsenal.webp
+image: /assets/launch/social/de-arsenal.png
 description: "DE Arsenal runs data pipelines that resume after a crash and shows what a change would publish, including results of SQL an AI changed."
 ---
 
