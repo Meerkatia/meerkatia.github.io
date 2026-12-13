@@ -12,6 +12,7 @@ caption:
 
 tools:
   - id: arche
+    prompt: { en: "Trace one request from entry point to output and show me the source lines.", ko: "요청 하나가 들어와 결과가 나올 때까지의 경로를 소스 줄 번호와 함께 보여 줘." }
     place: { en: "Map Room", ko: "지도실" }
     job: { en: "Cartographer", ko: "지도 제작자" }
     question: { en: "Which columns does my change affect?", ko: "내 코드가 어떤 컬럼에 영향을 줄까?" }
@@ -33,6 +34,7 @@ tools:
     app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/KooEric/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
 
   - id: fons
+    prompt: { en: "Which sources are registered? Show me table names only.", ko: "등록된 데이터 소스와 테이블 이름만 알려 줘." }
     place: { en: "Aqueduct", ko: "수도교" }
     job: { en: "Water engineer", ko: "수도교 기술자" }
     question: { en: "Can I join a CSV with my database?", ko: "CSV와 DB를 한 번에 조회할 수 있을까?" }
@@ -56,6 +58,7 @@ tools:
     app: { category: DeveloperApplication, os: "macOS, Linux", repo: "https://github.com/KooEric/fons", download: "https://github.com/KooEric/fons/releases", language: Go }
 
   - id: de-arsenal
+    prompt: { en: "Run the sample CSV pipeline twice in a new folder. Compare row counts.", ko: "새 폴더에서 샘플 CSV를 두 번 처리하고 행 수를 비교해 줘." }
     place: { en: "Workshop", ko: "공방" }
     job: { en: "Craftsperson", ko: "공방장" }
     question: { en: "Did the new SQL change the totals?", ko: "SQL을 바꾸면 합계도 달라질까?" }
@@ -79,6 +82,7 @@ tools:
     app: { category: DeveloperApplication, os: "macOS, Linux, Windows", repo: "https://github.com/KooEric/de-arsenal", download: "https://pypi.org/project/de-arsenal/", language: Python }
 
   - id: guardmeerkat
+    prompt: { en: "Is this app safe to launch? Show the evidence for each blocker.", ko: "이 앱을 출시해도 돼? 고칠 항목마다 코드 근거를 보여 줘." }
     place: { en: "Watchtower", ko: "감시탑" }
     job: { en: "Lookout", ko: "파수꾼" }
     question: { en: "Is my app safe to launch?", ko: "이 앱을 지금 출시해도 될까?" }

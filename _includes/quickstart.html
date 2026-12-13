@@ -3,3 +3,4 @@
   <pre class="tool-install"><code>{{ t.install | escape }}</code></pre>
   <p>{{ t.hint[lang] }}</p>
 </details>
+<p class="try-prompt"><strong>{% if lang == 'ko' %}설치 후 물어보세요{% else %}Ask after setup{% endif %}</strong><br>{{ t.prompt[lang] | escape }}</p>
