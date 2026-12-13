@@ -15,6 +15,8 @@ tools:
     prompt: { en: "Trace one request from entry point to output and show me the source lines.", ko: "요청 하나가 들어와 결과가 나올 때까지의 경로를 소스 줄 번호와 함께 보여 줘." }
     place: { en: "Map Room", ko: "지도실" }
     job: { en: "Cartographer", ko: "지도 제작자" }
+    meerkat: { en: "Tabula", ko: "타불라" }
+    motto: { en: "Puts nothing on the map without the source line it came from.", ko: "근거가 된 소스 줄 없이는 지도에 아무것도 그리지 않아요." }
     question: { en: "Which columns does my change affect?", ko: "내 코드가 어떤 컬럼에 영향을 줄까?" }
     environment: "Claude Code · Python 3.9+"
     hint: { en: "Open a repository and run /arche:arche.", ko: "저장소를 열고 /arche:arche를 실행하세요." }
@@ -37,6 +39,8 @@ tools:
     prompt: { en: "Which sources are registered? Show me table names only.", ko: "등록된 데이터 소스와 테이블 이름만 알려 줘." }
     place: { en: "Aqueduct", ko: "수도교" }
     job: { en: "Water engineer", ko: "수도교 기술자" }
+    meerkat: { en: "Rivus", ko: "리부스" }
+    motto: { en: "Draws straight from the source and keeps the passwords inside the aqueduct.", ko: "원본에서 바로 길어 오고, 비밀번호는 수도교 밖으로 내보내지 않아요." }
     question: { en: "Can I join a CSV with my database?", ko: "CSV와 DB를 한 번에 조회할 수 있을까?" }
     environment: "Homebrew · macOS / Linux"
     hint: { en: "Register a local file with fons add orders orders.csv.", ko: "fons add orders orders.csv로 로컬 파일을 등록하세요." }
@@ -61,6 +65,8 @@ tools:
     prompt: { en: "Run the sample CSV pipeline twice in a new folder. Compare row counts.", ko: "새 폴더에서 샘플 CSV를 두 번 처리하고 행 수를 비교해 줘." }
     place: { en: "Workshop", ko: "공방" }
     job: { en: "Craftsperson", ko: "공방장" }
+    meerkat: { en: "Faber", ko: "파베르" }
+    motto: { en: "Calls a job done only when the second run matches the first.", ko: "두 번째 실행이 첫 번째와 같아야 일을 끝냈다고 말해요." }
     question: { en: "Did the new SQL change the totals?", ko: "SQL을 바꾸면 합계도 달라질까?" }
     environment: "uv · Python 3.11+"
     hint: { en: "Try the sample in a new folder. Expect three clean rows.", ko: "새 폴더에서 샘플을 실행하면 정리된 세 행이 남습니다." }
@@ -85,6 +91,8 @@ tools:
     prompt: { en: "Is this app safe to launch? Show the evidence for each blocker.", ko: "이 앱을 출시해도 돼? 고칠 항목마다 코드 근거를 보여 줘." }
     place: { en: "Watchtower", ko: "감시탑" }
     job: { en: "Lookout", ko: "파수꾼" }
+    meerkat: { en: "Custos", ko: "쿠스토스" }
+    motto: { en: "Never says a release is safe. Says what it checked and what it stopped.", ko: "안전하다고 말하지 않아요. 무엇을 확인했고 무엇을 막았는지 말해요." }
     question: { en: "Is my app safe to launch?", ko: "이 앱을 지금 출시해도 될까?" }
     environment: "Codex CLI · Python 3"
     hint: { en: "Check for installed, enabled. Start a new thread in the app folder.", ko: "installed, enabled를 확인하고 앱 폴더에서 새 대화를 여세요." }

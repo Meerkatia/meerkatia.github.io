@@ -63,4 +63,15 @@ for name, count, amount in [('before', 4, '176.49'), ('after-1', 3, '159.49'), (
     if int(row['orders']) != count or Decimal(row['revenue']) != Decimal(amount):
         raise SystemExit('Unexpected sample totals. Check the csv-cleanup fixture.')
 PY
-python3 "$guard/skills/guardmeerkat/scripts/scan.py" . --html "$work/review.html"
+# The dashboard sample reads a Stripe secret through a VITE_ variable, which ships it to the
+# browser. Guardmeerkat must stop the release (exit 1) and name that variable.
+cp -R "$here/dashboard" "$work/"
+cd "$work/dashboard"
+set +e
+python3 "$guard/skills/guardmeerkat/scripts/scan.py" . --html "$work/review.html" | tee "$work/review.txt"
+status=${PIPESTATUS[0]}
+set -e
+if [ "$status" != 1 ] || ! grep -q VITE_STRIPE_SECRET_KEY "$work/review.txt"; then
+  echo "Expected Guardmeerkat to report NO-GO for dashboard.js" >&2
+  exit 1
+fi
