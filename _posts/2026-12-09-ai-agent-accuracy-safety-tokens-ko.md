@@ -9,6 +9,8 @@ lang: ko
 permalink: /ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/
 image: /assets/fons/agent-benchmark-ko.png
 description: "DB 연결만 가진 text-to-SQL 에이전트가 정의 질문을 18개 중 하나도 못 맞힌 이유, 마스킹으로 개인 정보를 막은 방법, Libra로 머지 전에 SQL 변경을 확인한 결과, fons가 셸보다 토큰을 덜 쓰게 되기까지의 과정을 정리했습니다."
+canonical_url: https://kooeric.github.io/ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/
+sitemap: false
 ---
 
 _2편으로 나눈 글의 2편입니다. 하네스 구성, 측정 방법, 제 앱 데이터로 한 테스트는 [1편](/ko/projects/fons/blog/agent-token-benchmark/)에 있습니다._

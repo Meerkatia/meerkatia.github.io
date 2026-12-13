@@ -9,6 +9,8 @@ lang: ko
 permalink: /ko/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
 image: /assets/de-arsenal-social.png
 description: "text-to-SQL 42문제를 세 모델에 풀게 했더니 GPT-4o-mini가 38개, Llama 3.3 70B가 36개, Claude Sonnet 5.5가 35개를 맞혔고 비용은 61배 차이가 났습니다. 오답을 하나씩 보니 점수와 다른 이야기가 나왔습니다."
+canonical_url: https://kooeric.github.io/ko/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
+sitemap: false
 ---
 
 같은 text-to-SQL 문제 42개를 모델 세 개에 풀게 했습니다. 가장 싼 모델이 가장 많이 맞혔고, 가장

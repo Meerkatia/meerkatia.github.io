@@ -40,10 +40,11 @@ Builds are available for Linux and macOS on amd64 and arm64. The install script 
 claude mcp add fons -- fons mcp
 ```
 
-The Claude Code plugin adds the server and a short skill that explains how to use it:
+Or install the fons skill from the Meerkatia marketplace. Claude then runs read-only queries with the fons command line:
 
 ```text
-/plugin install fons --marketplace Meerkatia/fons
+/plugin marketplace add Meerkatia/skills
+/plugin install fons@meerkatia
 ```
 
 Setup for Claude Desktop, Cursor and other clients is in [docs/mcp.md](https://github.com/Meerkatia/fons/blob/main/docs/mcp.md).

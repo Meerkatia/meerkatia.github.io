@@ -9,6 +9,8 @@ lang: ko
 permalink: /ko/projects/de-arsenal/blog/libra-check-sql-change/
 image: /assets/de-arsenal/libra-diff.png
 description: "커밋 하나가 필터 한 줄을 지웠습니다. 행 수와 키는 그대로인데 매출은 3억 9천만 늘었습니다. Libra는 기존 SQL과 새 SQL을 데이터가 있는 DB에서 실행해 차이를 숫자로 보여 주고, 원인으로 보이는 줄을 짚어 줍니다."
+canonical_url: https://kooeric.github.io/ko/projects/de-arsenal/blog/libra-check-sql-change/
+sitemap: false
 ---
 
 에이전트가 매출 모델을 정리하면서 한 줄을 지웠습니다.

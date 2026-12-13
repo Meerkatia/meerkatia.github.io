@@ -9,6 +9,8 @@ lang: en
 permalink: /projects/de-arsenal/blog/libra-check-sql-change/
 image: /assets/de-arsenal/libra-diff.png
 description: "A commit removes one filter line. Row counts and keys stay the same, and revenue goes up by 393 million. Libra runs the old and new SQL in your database, shows the difference as numbers, and points at the line that caused it."
+canonical_url: https://kooeric.github.io/projects/de-arsenal/blog/libra-check-sql-change/
+sitemap: false
 ---
 
 An agent cleans up a revenue model and removes one line:

@@ -9,6 +9,8 @@ lang: en
 permalink: /projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
 image: /assets/de-arsenal-social.png
 description: "Three models answered the same 42 text-to-SQL questions. GPT-4o-mini got 38, Llama 3.3 70B got 36 and Claude Sonnet 5.5 got 35, at 61 times the cost. Reading the misses one by one told a different story from the score."
+canonical_url: https://kooeric.github.io/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
+sitemap: false
 ---
 
 I gave three models the same 42 text-to-SQL questions. The cheapest model got the most right and

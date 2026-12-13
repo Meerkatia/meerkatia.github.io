@@ -13,7 +13,7 @@
 {%- seo %}
 <meta name="naver-site-verification" content="9510f13e017457e177bc0b8e489163a0b8410219">
 <meta name="google-site-verification" content="36gT1i-OWH9NnV9EIegTrTmYwF2tWHA2YqgmxmlelHc">
-{%- if page.alt %}
+{%- if page.alt and page.canonical_url == nil %}
 {%- if lang == "ko" %}{% assign en_url = page.alt %}{% assign ko_url = page.url %}{% else %}{% assign en_url = page.url %}{% assign ko_url = page.alt %}{% endif %}
 <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
 <link rel="alternate" hreflang="ko" href="{{ ko_url | absolute_url }}">
@@ -51,7 +51,7 @@
 
 <footer class="foot">
   <p>Meerkatia · KooEric · {% if lang == "ko" %}모든 프로젝트는 오픈 소스입니다.{% else %}All projects are open source.{% endif %}
-    <a href="https://github.com/KooEric">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+    <a href="https://github.com/Meerkatia">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
 </footer>
 </body>
 </html>

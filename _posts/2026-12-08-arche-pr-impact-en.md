@@ -11,6 +11,8 @@ redirect_from:
   - /en/arche-pr-impact/
 image: /assets/arche/pr-comment-en.png
 description: "A GitHub Action that tells the reviewer which SQL columns a pull request can reach before anyone merges it."
+canonical_url: https://kooeric.github.io/projects/arche/blog/pr-impact/
+sitemap: false
 ---
 {% raw %}
 <p>You open a pull request that changes one expression in a staging table. The amount column now comes in cents instead of dollars, so you divide by 100:</p>

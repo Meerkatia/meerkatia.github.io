@@ -11,6 +11,8 @@ redirect_from:
   - /ko/join-five-times-revenue/
 image: /assets/de-arsenal-social.png
 description: "LEFT JOIN 한 줄이 행을 네 배, 매출을 다섯 배로 늘렸습니다. 코드 리뷰와 CI는 통과했지만, PR에서 결과를 비교하자 문제가 드러났습니다."
+canonical_url: https://kooeric.github.io/ko/projects/de-arsenal/blog/join-five-times-revenue/
+sitemap: false
 ---
 
 AI 어시스턴트에게 주문 모델에 반품 플래그를 추가해 달라고 하면 대개 이런 SQL이 나옵니다.

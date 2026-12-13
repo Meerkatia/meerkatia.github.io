@@ -9,6 +9,8 @@ lang: en
 permalink: /projects/fons/blog/ai-agent-database-pii-leak/
 image: /assets/fons/agent-real-en.png
 description: "An AI agent with a shell on my app's database returned push tokens and login IDs every time I asked, 4 of 4. The same questions through an MCP server with a three-line policy: 0 of 4. The setup, the policy and the limits."
+canonical_url: https://kooeric.github.io/projects/fons/blog/ai-agent-database-pii-leak/
+sitemap: false
 ---
 
 I gave an AI agent a copy of my app's database and asked: "For a support ticket, list the push
