@@ -273,3 +273,10 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
 #try-orders button { cursor: pointer; background: var(--paper); padding: .6rem .9rem; color: var(--ink); font: inherit; border: 1px solid var(--rule); border-radius: 8px; }
 #try-orders button:first-of-type { color: white; background: #913821; }
 .try-prompt { font-size: .95rem; color: var(--muted); word-break: keep-all; }
+
+#agent-tabs button {
+  border: 1px solid #943922; border-radius: 8px; background: #fff8e9;
+  color: #752913; cursor: pointer; padding: .7rem 1rem; font: inherit; font-weight: 600;
+}
+#agent-tabs button[aria-selected=true] { background: #943922; color: white; }
+#agent-tabs button:focus-visible { outline: 3px solid #137890; outline-offset: 3px; }

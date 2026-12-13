@@ -95,8 +95,8 @@ tools:
       en: "Check for exposed secrets and missing access controls. The agent reviews scanner leads against the code and reports evidence and fixes."
       ko: "노출된 비밀 키와 빠진 접근 권한 설정을 찾습니다. 에이전트가 스캐너의 단서를 코드와 대조하고 근거와 수정 방법을 알려 줍니다."
     install: |-
-      codex plugin marketplace add Meerkatia/guardmeerkat
-      codex plugin add guardmeerkat@guardmeerkat
+      codex plugin marketplace add Meerkatia/skills
+      codex plugin add guardmeerkat@meerkatia
       codex plugin list
     links:
       - { label: GitHub, url: "https://github.com/Meerkatia/guardmeerkat" }
