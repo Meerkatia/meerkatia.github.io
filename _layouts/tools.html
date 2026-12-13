@@ -27,74 +27,104 @@ layout: base
     {% endfor %}
   </nav>
 
-  <section id="demo" class="suite" aria-labelledby="demo-title">
-    <div class="kicker">Meerkatia / Demo 01</div>
-    <h2 id="demo-title">{% if lang == "ko" %}매출이 왜 17달러 더 나왔을까요?{% else %}Why was revenue $17 too high?{% endif %}</h2>
-    <p>{% if lang == "ko" %}샘플 주문에서 2번 주문이 두 번 들어갔습니다. 같은 SQL을 원본 CSV와 정리한 Parquet에 실행하고 결과를 비교했습니다.{% else %}Order 2 appeared twice in the sample. We ran the same SQL against the original CSV and cleaned Parquet files.{% endif %}</p>
-    <details>
-      <summary style="cursor:pointer">{% if lang == "ko" %}30초 영상 보기 · 실행 결과를 재구성한 영문 요약{% else %}Watch the 30-second walkthrough · illustrated run summary{% endif %}</summary>
-      <video controls playsinline preload="none" style="width:100%;max-width:960px" poster="/assets/launch/social/skills.png" src="/assets/launch/demos/sales.mp4"></video>
-      <p>{% if lang == "ko" %}arche로 파일 2개를 분석하고 fons로 합계를 확인했습니다. DE Arsenal에서 주문 ID 중복을 제거한 뒤 두 번 모두 3건, 159.49달러가 나왔습니다. 마지막으로 Guardmeerkat이 매출을 Stripe로 보내는 대시보드 샘플에서 VITE_STRIPE_SECRET_KEY가 브라우저로 노출되는 것을 찾아 출시를 막았습니다(NO-GO). 정적 검사라서 운영 앱 동작은 검사하지 않았습니다.{% else %}arche mapped two files. fons measured $176.49 across four rows. After DE Arsenal removed the duplicate ID, both runs returned three orders totaling $159.49. Last, Guardmeerkat stopped the release (NO-GO): the dashboard sample that sends revenue to Stripe reads VITE_STRIPE_SECRET_KEY, which ships the secret to the browser. It is a static check, so live behavior was outside the scan.{% endif %}</p>
-    </details>
-    <div id="try-orders" hidden>
-      <p>{% if lang == "ko" %}브라우저에서 샘플을 직접 계산해 보세요. 실제 도구 실행 방법은 아래 데모 코드에 있습니다.{% else %}Try the calculation here with sample data. Use the code below to run the actual tools.{% endif %}</p>
-      <table>
-        <thead><tr><th>ID</th><th>{% if lang == "ko" %}고객{% else %}Customer{% endif %}</th><th>{% if lang == "ko" %}금액{% else %}Amount{% endif %}</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Alice</td><td>$42.50</td></tr>
-          <tr><td>2</td><td>Bob</td><td>$17.00</td></tr>
-          <tr><td>2</td><td>Bob</td><td>$17.00</td></tr>
-          <tr><td>3</td><td>Carol</td><td>$99.99</td></tr>
-        </tbody>
-      </table>
-      <p><output aria-live="polite"></output></p>
-      <button type="button" data-action="clean">{% if lang == "ko" %}중복 주문 제거{% else %}Remove duplicate orders{% endif %}</button>
-      <button type="button" data-action="reset">{% if lang == "ko" %}초기화{% else %}Reset{% endif %}</button>
+  {%- assign demo = site.data.demo %}
+  <section id="demo" class="case" aria-labelledby="demo-title">
+    <p class="case-tag">{% if lang == "ko" %}데모 01 · 샘플 데이터{% else %}Demo 01 · sample data{% endif %}</p>
+    <h2 id="demo-title">{{ demo.title[lang] }}</h2>
+    <p class="case-lede">{{ demo.lede[lang] }}</p>
+    <div class="case-board">
+      <div class="receipt">
+        <p class="receipt-head">{{ demo.receipt[lang] }} <span>orders.csv</span></p>
+        <div id="try-orders">
+          <table>
+            <thead><tr><th>ID</th><th>{% if lang == "ko" %}고객{% else %}Customer{% endif %}</th><th>{% if lang == "ko" %}금액{% else %}Amount{% endif %}</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Alice</td><td>$42.50</td></tr>
+              <tr><td>2</td><td>Bob</td><td>$17.00</td></tr>
+              <tr class="dupe"><td>2</td><td>Bob <span class="stamp" aria-hidden="true">{{ demo.stamp[lang] }}</span></td><td>$17.00</td></tr>
+              <tr><td>3</td><td>Carol</td><td>$99.99</td></tr>
+            </tbody>
+          </table>
+          <p class="receipt-total"><output aria-live="polite">{% if lang == "ko" %}원본 · 4행 · $176.49{% else %}Original · 4 rows · $176.49{% endif %}</output></p>
+          <div class="receipt-actions" hidden>
+            <button type="button" data-action="clean">{% if lang == "ko" %}중복 주문 제거{% else %}Remove duplicate orders{% endif %}</button>
+            <button type="button" data-action="reset">{% if lang == "ko" %}초기화{% else %}Reset{% endif %}</button>
+          </div>
+        </div>
+        <script defer src="{{ '/assets/orders.js' | relative_url }}"></script>
+      </div>
+      <ol class="trail" aria-label="{% if lang == 'ko' %}미어캣이 확인한 순서{% else %}What each meerkat checked, in order{% endif %}">
+        {%- for s in demo.steps %}
+        {%- assign t = d.tools | where: "id", s.id | first %}
+        <li class="stop tool-{{ t.id }}">
+          <img class="stop-face" loading="lazy" src="{{ '/assets/meerkatia/' | append: t.id | append: '.webp' | relative_url }}" width="64" height="64" alt="">
+          <span class="pin stop-pin" aria-hidden="true">{{ forloop.index }}</span>
+          <div class="stop-body">
+            <p class="stop-who"><a href="#{{ t.id }}">{{ t.meerkat[lang] }}</a> <span>{{ t.name }} · {{ t.place[lang] }}</span></p>
+            <p class="stop-text">{{ s.text[lang] }}</p>
+          </div>
+          <strong class="stop-figure{% if s.figure == 'NO-GO' %} is-stop{% endif %}">{{ s.figure }}</strong>
+        </li>
+        {%- endfor %}
+      </ol>
     </div>
-    <script defer src="{{ '/assets/orders.js' | relative_url }}"></script>
-    <ol class="totals">
-      <li>{% if lang == "ko" %}원본 · 4행{% else %}Raw · 4 rows{% endif %}<strong>$176.49</strong></li>
-      <li>{% if lang == "ko" %}중복 제거 · 3행{% else %}Deduplicated · 3 rows{% endif %}<strong>$159.49</strong></li>
-      <li>{% if lang == "ko" %}재실행 · 3행{% else %}Rerun · 3 rows{% endif %}<strong>$159.49</strong></li>
-    </ol>
-    <p>{% if lang == "ko" %}arche로 보고서 코드와 SQL을 살펴보고, fons로 매출을 집계합니다. DE Arsenal로 주문 ID 중복을 제거한 뒤 두 번 실행해 합계를 검증합니다. 마지막으로 Guardmeerkat이 매출을 Stripe로 보내는 대시보드 코드를 검사해 브라우저로 새는 비밀 키를 잡아냅니다. 이 정적 검사는 운영 환경의 보안을 보장하지 않습니다.{% else %}Map the report code and SQL with arche. Query sales with fons. Deduplicate by order ID with DE Arsenal and verify the total on a second run. Finally, Guardmeerkat reviews the dashboard code that sends revenue to Stripe and catches a secret key that would ship to the browser. This static check does not cover a live deployment.{% endif %}</p>
-    <p><a href="#install">{% if lang == "ko" %}스킬 설치하기{% else %}Install the skills{% endif %}</a></p>
-    <a href="https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %}</a>
+    <p class="case-note">{{ demo.note[lang] }}</p>
+    <details class="case-video">
+      <summary>{% if lang == "ko" %}30초 영상으로 보기{% else %}Watch the 30-second walkthrough{% endif %}</summary>
+      <video controls playsinline preload="none" poster="/assets/launch/social/skills.png" src="/assets/launch/demos/sales.mp4"></video>
+      <p>{% if lang == "ko" %}실행 결과를 재구성한 영문 요약 영상입니다.{% else %}An illustrated summary of the run.{% endif %}</p>
+    </details>
+    <p class="case-links"><a href="https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법{% else %}Get the code and run the demo{% endif %}</a><a href="#install">{% if lang == "ko" %}스킬 설치하기{% else %}Install the skills{% endif %}</a></p>
   </section>
 
   {% include results.html lang=lang %}
 
-  <section class="suite" id="install" aria-labelledby="install-title">
-    <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
-    <p>{% if lang == "ko" %}에이전트를 선택하고 터미널에서 첫 명령으로 등록하세요. 필요한 도구만 설치한 뒤 새 세션을 여세요.{% else %}Choose an agent. Run the first command in a terminal, install the tools you need and start a new session.{% endif %}</p>
-    <div id="agent-tabs" hidden role="tablist" aria-label="{% if lang == 'ko' %}에이전트{% else %}Agent{% endif %}">
-      <button role="tab" id="tab-claude" aria-controls="setup-claude"><img src="/assets/agents/claude-color.svg" width="24" height="24" alt="">Claude Code</button>
-      <button role="tab" id="tab-codex" aria-controls="setup-codex"><img src="/assets/agents/codex-color.svg" width="24" height="24" alt="">Codex CLI</button>
+  <section class="gate" id="install" aria-labelledby="install-title">
+    <div class="gate-head">
+      <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
+      <div id="agent-tabs" hidden role="tablist" aria-label="{% if lang == 'ko' %}에이전트{% else %}Agent{% endif %}">
+        <button role="tab" id="tab-claude" aria-controls="setup-claude"><img src="/assets/agents/claude-color.svg" width="22" height="22" alt="">Claude Code</button>
+        <button role="tab" id="tab-codex" aria-controls="setup-codex"><img src="/assets/agents/codex-color.svg" width="22" height="22" alt="">Codex CLI</button>
+      </div>
     </div>
     {% assign agents = 'claude,codex' | split: ',' %}
     {% for agent in agents %}
       {% if agent == 'codex' %}{% assign action = 'add' %}{% else %}{% assign action = 'install' %}{% endif %}
       <div id="setup-{{ agent }}" class="agent-setup">
         <h3>{% if agent == 'codex' %}Codex CLI{% else %}Claude Code{% endif %}</h3>
-        <pre class="tool-install"><code>{{ agent }} plugin marketplace add Meerkatia/skills</code></pre>
-        <ul>{% for t in d.tools %}
-          <li><a href="#{{ t.id }}">{{ t.name }}</a><code>{{ agent }} plugin {{ action }} {{ t.id }}@meerkatia</code></li>
-        {% endfor %}</ul>
-        {% if agent == 'codex' %}
-        <p>{% if lang == 'ko' %}DE Arsenal은 통합 스킬 하나로 설치됩니다. Guardmeerkat은 요청할 때 실행하며 자동 훅은 등록하지 않습니다.{% else %}DE Arsenal installs as one skill. Guardmeerkat runs on request without automatic hooks.{% endif %}</p>
-        {% else %}
-        <p>{% if lang == 'ko' %}Guardmeerkat은 세션 시작과 설치 후 변경된 스킬을 검사하는 훅을 포함합니다.{% else %}Guardmeerkat includes hooks that check changed skills at session start and after installs.{% endif %}</p>
+        <ol class="gate-steps">
+          <li>
+            <p class="gate-step">{% if lang == "ko" %}터미널에서 마켓플레이스 등록{% else %}Add the marketplace in a terminal{% endif %}</p>
+            <div class="cmd"><code>{{ agent }} plugin marketplace add Meerkatia/skills</code></div>
+          </li>
+          <li>
+            <p class="gate-step">{% if lang == "ko" %}필요한 도구만 설치{% else %}Install the tools you need{% endif %}</p>
+            <ul class="gate-tools">{% for t in d.tools %}
+              <li class="tool-{{ t.id }}"><img loading="lazy" src="{{ '/assets/meerkatia/' | append: t.id | append: '.webp' | relative_url }}" width="36" height="36" alt=""><a href="#{{ t.id }}">{{ t.name }}</a><div class="cmd"><code>{{ agent }} plugin {{ action }} {{ t.id }}@meerkatia</code></div></li>
+            {% endfor %}</ul>
+          </li>
+          <li>
+            <p class="gate-step">{% if lang == "ko" %}새 세션 열기{% else %}Start a new session{% endif %}</p>
+            {% if agent == 'codex' %}
+            <p>{% if lang == 'ko' %}DE Arsenal은 통합 스킬 하나로 설치됩니다. Guardmeerkat은 요청할 때 실행하며 자동 훅은 등록하지 않습니다.{% else %}DE Arsenal installs as one skill. Guardmeerkat runs on request without automatic hooks.{% endif %}</p>
+            {% else %}
+            <p>{% if lang == 'ko' %}Guardmeerkat은 세션 시작과 설치 후 변경된 스킬을 검사하는 훅을 포함합니다.{% else %}Guardmeerkat includes hooks that check changed skills at session start and after installs.{% endif %}</p>
+            {% endif %}
+            <p>{% if lang == 'ko' %}fons와 DE Arsenal은 별도 CLI가 필요합니다. <a href="#fons">도구별 사용법</a>을 확인하세요.{% else %}fons and DE Arsenal also need their CLIs. See the <a href="#fons">tool guides</a>.{% endif %}</p>
+          </li>
+        </ol>
+        {% if agent == 'claude' %}
         <details class="legacy-install">
           <summary>{% if lang == 'ko' %}예전에 @kooeric으로 설치했다면{% else %}Installed from @kooeric before?{% endif %}</summary>
           <p>{% if lang == 'ko' %}그대로 써도 됩니다. 옮기려면 위 등록 명령을 실행한 뒤 예전 것을 지우고 새로 설치하세요. 같은 도구를 두 곳에서 설치하지 마세요.{% else %}It keeps working. To switch, add the marketplace above, remove the old copy, then install again. Don't install the same tool from both.{% endif %}</p>
-          <pre class="tool-install"><code>claude plugin uninstall arche@kooeric
-claude plugin install arche@meerkatia</code></pre>
+          <div class="cmd"><code>claude plugin uninstall arche@kooeric
+claude plugin install arche@meerkatia</code></div>
         </details>
         {% endif %}
       </div>
     {% endfor %}
-    <p>{% if lang == 'ko' %}fons와 DE Arsenal은 별도 CLI가 필요합니다. 아래 도구별 사용법을 확인하세요.{% else %}fons and DE Arsenal require separate CLIs. See the tool guides below.{% endif %}</p>
     <script src="/assets/agent-tabs.js" defer></script>
+    <script src="/assets/copy.js" defer></script>
   </section>
 
   <section class="tools" aria-labelledby="tools-h">
