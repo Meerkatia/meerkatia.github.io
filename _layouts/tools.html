@@ -10,7 +10,7 @@ layout: base
     <p>{{ d.intro[lang] }}</p>
     <div class="jump">
       <a href="#install">{% if lang == "ko" %}Claude Code에 설치{% else %}Install in Claude Code{% endif %}</a>
-      <a href="#demo">{% if lang == "ko" %}17달러 차이 찾기 ↓{% else %}Find the extra $17 ↓{% endif %}</a>
+      <a href="#demo">{% if lang == "ko" %}17달러 차이 찾기{% else %}Find the extra $17{% endif %}</a>
     </div>
   </section>
 
@@ -52,7 +52,7 @@ layout: base
     </ol>
     <p>{% if lang == "ko" %}arche로 보고서 코드와 SQL을 살펴보고, fons로 매출을 집계합니다. DE Arsenal로 주문 ID 중복을 제거한 뒤 두 번 실행해 합계를 검증합니다. 마지막으로 Guardmeerkat으로 보고서 소스와 생성된 HTML을 점검합니다. 이 정적 검사는 운영 환경의 보안을 보장하지 않습니다.{% else %}Map the report code and SQL with arche. Query sales with fons. Deduplicate by order ID with DE Arsenal and verify the total on a second run. Finally, scan the report source and HTML with Guardmeerkat. This static check does not cover a live deployment.{% endif %}</p>
     <p><a href="#install">{% if lang == "ko" %}스킬 설치하기{% else %}Install the skills{% endif %}</a></p>
-    <a href="https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %} ↗</a>
+    <a href="https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %}</a>
   </section>
   <section class="suite" id="install" aria-labelledby="install-title">
     <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
