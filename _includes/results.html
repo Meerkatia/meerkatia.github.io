@@ -1,0 +1,46 @@
+{%- assign r = site.data.results -%}
+{%- if include.lang == "ko" %}{% assign lang = "ko" %}{% assign pre = "/ko" %}{% else %}{% assign lang = "en" %}{% assign pre = "" %}{% endif -%}
+<section id="results" class="results" aria-labelledby="results-title">
+  <div class="kicker">Meerkatia / {% if lang == "ko" %}현장 기록{% else %}Field log{% endif %}</div>
+  <h2 id="results-title">{{ r.title[lang] }}</h2>
+  <p class="results-intro">{{ r.intro[lang] }}</p>
+  <ol class="ledger">
+    {%- for c in r.cards %}
+    <li class="entry entry-{{ c.accent }}" id="result-{{ c.id }}">
+      <p class="entry-tag"><span>{{ c.place[lang] }}</span><span>{{ c.tools }}</span></p>
+      <p class="entry-stat"><strong>{{ c.stat }}</strong><span>{{ c.head[lang] }}</span></p>
+      <p class="entry-line">{{ c.line[lang] }}</p>
+      {%- if c.bars %}
+      <figure class="entry-fig">
+        <figcaption>{{ c.bars.label[lang] }}</figcaption>
+        {%- assign max = c.bars.rows.first.value %}
+        {%- for b in c.bars.rows %}
+        {%- assign w = b.value | times: 100.0 | divided_by: max | round: 1 %}
+        <div class="row{% if b.ours %} ours{% endif %}"><span>{{ b.name[lang] }}</span><span class="track"><i style="width:{{ w }}%"></i></span><b>{{ b.text }}</b></div>
+        {%- endfor %}
+      </figure>
+      {%- endif %}
+      {%- if c.dots %}
+      <figure class="entry-fig">
+        <figcaption>{% if lang == "ko" %}개인 정보가 나온 실행{% else %}Runs that leaked{% endif %}</figcaption>
+        {%- for d in c.dots.rows %}
+        <div class="row{% if d.ours %} ours{% endif %}"><span>{{ d.name[lang] }}</span><span class="dots" role="img" aria-label="{{ d.hit }}/{{ d.of }}">{% for i in (1..d.of) %}<i{% if i <= d.hit %} class="on"{% endif %}></i>{% endfor %}</span><b>{{ d.hit }}/{{ d.of }}</b></div>
+        {%- endfor %}
+      </figure>
+      {%- endif %}
+      {%- if c.models %}
+      <figure class="entry-fig">
+        <figcaption>{% if lang == "ko" %}정답 수 · 42문제 전체 비용{% else %}Correct · cost of all 42{% endif %}</figcaption>
+        {%- for m in c.models %}
+        {%- assign w = m.score | times: 100.0 | divided_by: 42 | round: 1 %}
+        <div class="row{% if m.ours %} ours{% endif %}"><span>{{ m.name }}</span><span class="track"><i style="width:{{ w }}%"></i></span><b>{{ m.score }} · {{ m.cost }}</b></div>
+        {%- endfor %}
+      </figure>
+      {%- endif %}
+      <p class="entry-note">{{ c.note[lang] }}</p>
+      <a class="entry-link" href="{{ pre | append: c.url | relative_url }}">{{ c.link[lang] }} →</a>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="results-caveat">{{ r.caveat[lang] }} <a href="{{ pre | append: r.caveat_url | relative_url }}">{{ r.caveat_link[lang] }}</a></p>
+</section>

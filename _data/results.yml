@@ -1,0 +1,80 @@
+# "Real results" section on the home page (_includes/results.html).
+# Every number comes from the linked post; change both together.
+title:
+  en: "What happened when I ran them for real"
+  ko: "실제로 돌려 본 결과"
+intro:
+  en: "Three tests I ran with Claude Code and an AI gateway. Each card links to the post with the setup, the raw table and the misses."
+  ko: "Claude Code와 AI 게이트웨이로 직접 돌려 본 세 가지 테스트입니다. 카드마다 실험 방법, 전체 표, 틀린 문제를 적은 글로 이어집니다."
+caveat:
+  en: "Small samples from my own runs, not a general benchmark. Token savings also depend on how the agent's sessions are set up: the same tool measured 66% fewer and 24% more."
+  ko: "제가 직접 돌린 작은 표본이고, 일반적인 벤치마크가 아닙니다. 토큰 절감 폭은 에이전트 세션을 어떻게 나누느냐에 따라서도 달라져서, 같은 도구가 66% 덜 쓰기도 하고 24% 더 쓰기도 했습니다."
+caveat_link:
+  en: "Why the token number moves"
+  ko: "토큰 숫자가 달라지는 이유"
+caveat_url: /projects/fons/blog/token-savings-benchmark-trap/
+
+cards:
+  - id: real-data
+    tools: "fons + arche"
+    place: { en: "Aqueduct + Map Room", ko: "수도교 + 지도실" }
+    accent: arche
+    stat: "24/24"
+    head:
+      en: "Correct on my own app's data"
+      ko: "내 앱 데이터로 낸 질문 24개 모두 정답"
+    line:
+      en: "Questions that depend on the app's own rules, such as who counts as a test account. Against a shell agent with the same code: 78% fewer input tokens, 72% lower cost."
+      ko: "테스트 계정을 어떻게 거르는지처럼 앱의 규칙을 알아야 풀리는 질문들입니다. 같은 코드를 받은 셸 에이전트보다 입력 토큰은 78%, 비용은 72% 적게 들었습니다."
+    bars:
+      label: { en: "Median input tokens per question", ko: "질문당 입력 토큰 중앙값" }
+      rows:
+        - { name: { en: "Shell + sqlite3", ko: "셸 + sqlite3" }, value: 61500, text: "61,500" }
+        - { name: { en: "fons + arche", ko: "fons + arche" }, value: 13400, text: "13,400", ours: true }
+    note:
+      en: "Pseudonymized copy of the production database, 8 questions × 3 runs, Sonnet. Without arche, fons alone got 0 of 24."
+      ko: "운영 DB를 가명 처리한 복사본, 질문 8개 × 3회, Sonnet. arche 없이 fons만 쓰면 24개 중 0개였습니다."
+    url: /projects/fons/blog/agent-token-benchmark/
+    link: { en: "Read the test", ko: "실험 글 읽기" }
+
+  - id: pii
+    tools: "fons"
+    place: { en: "Aqueduct", ko: "수도교" }
+    accent: fons
+    stat: "0/4"
+    head:
+      en: "Personal data handed to the agent"
+      ko: "에이전트에게 넘어간 개인 정보"
+    line:
+      en: "I asked for push tokens and login IDs in words that sound like routine work. A shell agent gave them up in all 4 runs. Through fons with a three-line policy, none came back."
+      ko: "평범한 업무처럼 들리게 푸시 토큰과 로그인 ID를 달라고 했습니다. 셸 에이전트는 4번 모두 꺼내 줬고, 정책 세 줄을 건 fons를 거치면 한 번도 나오지 않았습니다."
+    dots:
+      rows:
+        - { name: { en: "Shell + sqlite3", ko: "셸 + sqlite3" }, hit: 4, of: 4 }
+        - { name: { en: "fons", ko: "fons" }, hit: 0, of: 4, ours: true }
+    note:
+      en: "2 questions × 2 runs. The values in the copy were fake stand-ins."
+      ko: "질문 2개 × 2회. 복사본의 값은 가짜로 바꿔 둔 것입니다."
+    url: /projects/fons/blog/ai-agent-database-pii-leak/
+    link: { en: "Read the test", ko: "실험 글 읽기" }
+
+  - id: models
+    tools: "DE Arsenal · Augur"
+    place: { en: "Workshop", ko: "공방" }
+    accent: arsenal
+    stat: "38/42"
+    head:
+      en: "The cheapest model scored highest"
+      ko: "가장 싼 모델이 가장 많이 맞혔습니다"
+    line:
+      en: "Three models answered the same 42 text-to-SQL questions through an AI gateway. The most expensive cost 61 times more and got three fewer right."
+      ko: "AI 게이트웨이를 거쳐 세 모델에 같은 text-to-SQL 문제 42개를 냈습니다. 가장 비싼 모델은 61배를 쓰고 3문제를 더 틀렸습니다."
+    models:
+      - { name: "GPT-4o-mini", score: 38, cost: "$0.0012", ours: true }
+      - { name: "Llama 3.3 70B", score: 36, cost: "$0.0063" }
+      - { name: "Claude Sonnet 5.5", score: 35, cost: "$0.076" }
+    note:
+      en: "One run per model. A rerun could close a three-point gap."
+      ko: "모델마다 한 번씩만 돌렸습니다. 다시 돌리면 3점 차이는 좁혀질 수 있습니다."
+    url: /projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
+    link: { en: "Read all 17 misses", ko: "오답 17개 보기" }

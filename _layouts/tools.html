@@ -7,6 +7,7 @@ layout: base
 <section class="hero">
     <div class="kicker">Meerkatia · {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
+    <p class="promise">{{ d.promise[lang] }}</p>
     <p>{{ d.intro[lang] }}</p>
     <div class="jump">
       <a href="#install">{% if lang == "ko" %}에이전트에 설치{% else %}Install for your agent{% endif %}</a>
@@ -60,6 +61,9 @@ layout: base
     <p><a href="#install">{% if lang == "ko" %}스킬 설치하기{% else %}Install the skills{% endif %}</a></p>
     <a href="https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %}</a>
   </section>
+
+  {% include results.html lang=lang %}
+
   <section class="suite" id="install" aria-labelledby="install-title">
     <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
     <p>{% if lang == "ko" %}에이전트를 선택하고 터미널에서 첫 명령으로 등록하세요. 필요한 도구만 설치한 뒤 새 세션을 여세요.{% else %}Choose an agent. Run the first command in a terminal, install the tools you need and start a new session.{% endif %}</p>
