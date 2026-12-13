@@ -33,7 +33,7 @@ layout: base
     <details>
       <summary style="cursor:pointer">{% if lang == "ko" %}30초 영상 보기 · 실행 결과를 재구성한 영문 요약{% else %}Watch the 30-second walkthrough · illustrated run summary{% endif %}</summary>
       <video controls playsinline preload="none" style="width:100%;max-width:960px" poster="/assets/launch/social/skills.png" src="/assets/launch/demos/sales.mp4"></video>
-      <p>{% if lang == "ko" %}Arche로 파일 2개를 분석하고 Fons로 합계를 확인했습니다. DE Arsenal에서 주문 ID 중복을 제거한 뒤 두 번 모두 3건, 159.49달러가 나왔습니다. Guardmeerkat의 샘플 코드 정적 검사에서는 발견된 문제가 없었습니다. 운영 앱 동작은 검사하지 않았습니다.{% else %}Arche mapped two files. Fons measured $176.49 across four rows. After DE Arsenal removed the duplicate ID, both runs returned three orders totaling $159.49. Guardmeerkat reported no findings in the sample code. Live behavior was outside the scan.{% endif %}</p>
+      <p>{% if lang == "ko" %}arche로 파일 2개를 분석하고 fons로 합계를 확인했습니다. DE Arsenal에서 주문 ID 중복을 제거한 뒤 두 번 모두 3건, 159.49달러가 나왔습니다. 마지막으로 Guardmeerkat이 매출을 Stripe로 보내는 대시보드 샘플에서 VITE_STRIPE_SECRET_KEY가 브라우저로 노출되는 것을 찾아 출시를 막았습니다(NO-GO). 정적 검사라서 운영 앱 동작은 검사하지 않았습니다.{% else %}arche mapped two files. fons measured $176.49 across four rows. After DE Arsenal removed the duplicate ID, both runs returned three orders totaling $159.49. Last, Guardmeerkat stopped the release (NO-GO): the dashboard sample that sends revenue to Stripe reads VITE_STRIPE_SECRET_KEY, which ships the secret to the browser. It is a static check, so live behavior was outside the scan.{% endif %}</p>
     </details>
     <div id="try-orders" hidden>
       <p>{% if lang == "ko" %}브라우저에서 샘플을 직접 계산해 보세요. 실제 도구 실행 방법은 아래 데모 코드에 있습니다.{% else %}Try the calculation here with sample data. Use the code below to run the actual tools.{% endif %}</p>
@@ -56,7 +56,7 @@ layout: base
       <li>{% if lang == "ko" %}중복 제거 · 3행{% else %}Deduplicated · 3 rows{% endif %}<strong>$159.49</strong></li>
       <li>{% if lang == "ko" %}재실행 · 3행{% else %}Rerun · 3 rows{% endif %}<strong>$159.49</strong></li>
     </ol>
-    <p>{% if lang == "ko" %}arche로 보고서 코드와 SQL을 살펴보고, fons로 매출을 집계합니다. DE Arsenal로 주문 ID 중복을 제거한 뒤 두 번 실행해 합계를 검증합니다. 마지막으로 Guardmeerkat으로 보고서 소스와 생성된 HTML을 점검합니다. 이 정적 검사는 운영 환경의 보안을 보장하지 않습니다.{% else %}Map the report code and SQL with arche. Query sales with fons. Deduplicate by order ID with DE Arsenal and verify the total on a second run. Finally, scan the report source and HTML with Guardmeerkat. This static check does not cover a live deployment.{% endif %}</p>
+    <p>{% if lang == "ko" %}arche로 보고서 코드와 SQL을 살펴보고, fons로 매출을 집계합니다. DE Arsenal로 주문 ID 중복을 제거한 뒤 두 번 실행해 합계를 검증합니다. 마지막으로 Guardmeerkat이 매출을 Stripe로 보내는 대시보드 코드를 검사해 브라우저로 새는 비밀 키를 잡아냅니다. 이 정적 검사는 운영 환경의 보안을 보장하지 않습니다.{% else %}Map the report code and SQL with arche. Query sales with fons. Deduplicate by order ID with DE Arsenal and verify the total on a second run. Finally, Guardmeerkat reviews the dashboard code that sends revenue to Stripe and catches a secret key that would ship to the browser. This static check does not cover a live deployment.{% endif %}</p>
     <p><a href="#install">{% if lang == "ko" %}스킬 설치하기{% else %}Install the skills{% endif %}</a></p>
     <a href="https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo">{% if lang == "ko" %}데모 코드와 실행 방법 보기{% else %}Get the code and run the demo{% endif %}</a>
   </section>
@@ -89,7 +89,7 @@ claude plugin install arche@meerkatia</code></pre>
         {% endif %}
       </div>
     {% endfor %}
-    <p>{% if lang == 'ko' %}Fons와 DE Arsenal은 별도 CLI가 필요합니다. 아래 도구별 사용법을 확인하세요.{% else %}Fons and DE Arsenal require separate CLIs. See the tool guides below.{% endif %}</p>
+    <p>{% if lang == 'ko' %}fons와 DE Arsenal은 별도 CLI가 필요합니다. 아래 도구별 사용법을 확인하세요.{% else %}fons and DE Arsenal require separate CLIs. See the tool guides below.{% endif %}</p>
     <script src="/assets/agent-tabs.js" defer></script>
   </section>
 
@@ -100,7 +100,8 @@ claude plugin install arche@meerkatia</code></pre>
       <div class="tool-name">
         <img class="tool-icon" loading="lazy" src="{{ '/assets/meerkatia/' | append: t.id | append: '.webp' | relative_url }}" width="56" height="56" alt="">
         <h3><a href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}">{{ t.name }}</a></h3>
-        <p>{{ t.place[lang] }} · {{ t.job[lang] }}</p>
+        <p>{{ t.place[lang] }} · {% if lang == 'ko' %}{{ t.job.ko }} {{ t.meerkat.ko }}{% else %}{{ t.meerkat.en }}, the {{ t.job.en | downcase }}{% endif %}</p>
+        <p class="tool-motto">{{ t.motto[lang] }}</p>
       </div>
       <div class="tool-body">
         <p class="tool-tagline">{{ t.tagline[lang] }}</p>
