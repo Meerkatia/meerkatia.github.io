@@ -68,8 +68,8 @@ layout: base
     <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
     <p>{% if lang == "ko" %}에이전트를 선택하고 터미널에서 첫 명령으로 등록하세요. 필요한 도구만 설치한 뒤 새 세션을 여세요.{% else %}Choose an agent. Run the first command in a terminal, install the tools you need and start a new session.{% endif %}</p>
     <div id="agent-tabs" hidden role="tablist" aria-label="{% if lang == 'ko' %}에이전트{% else %}Agent{% endif %}">
-      <button role="tab" id="tab-claude" aria-controls="setup-claude">Claude Code</button>
-      <button role="tab" id="tab-codex" aria-controls="setup-codex">Codex CLI</button>
+      <button role="tab" id="tab-claude" aria-controls="setup-claude"><img src="/assets/agents/claude-color.svg" width="24" height="24" alt="">Claude Code</button>
+      <button role="tab" id="tab-codex" aria-controls="setup-codex"><img src="/assets/agents/codex-color.svg" width="24" height="24" alt="">Codex CLI</button>
     </div>
     {% assign agents = 'claude,codex' | split: ',' %}
     {% for agent in agents %}
