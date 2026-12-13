@@ -33,7 +33,7 @@ layout: base
     <h2 id="demo-title">{{ demo.title[lang] }}</h2>
     <p class="case-lede">{{ demo.lede[lang] }}</p>
     <div class="case-board">
-      <div class="receipt">
+      <div class="receipt"><div class="paper">
         <p class="receipt-head">{{ demo.receipt[lang] }} <span>orders.csv</span></p>
         <div id="try-orders">
           <table>
@@ -51,19 +51,20 @@ layout: base
             <button type="button" data-action="reset">{% if lang == "ko" %}초기화{% else %}Reset{% endif %}</button>
           </div>
         </div>
-        <script defer src="{{ '/assets/orders.js' | relative_url }}"></script>
-      </div>
+      </div></div>
+      <script defer src="{{ '/assets/orders.js' | relative_url }}"></script>
       <ol class="trail" aria-label="{% if lang == 'ko' %}미어캣이 확인한 순서{% else %}What each meerkat checked, in order{% endif %}">
         {%- for s in demo.steps %}
         {%- assign t = d.tools | where: "id", s.id | first %}
         <li class="stop tool-{{ t.id }}">
           <img class="stop-face" loading="lazy" src="{{ '/assets/meerkatia/' | append: t.id | append: '.webp' | relative_url }}" width="64" height="64" alt="">
-          <span class="pin stop-pin" aria-hidden="true">{{ forloop.index }}</span>
+          <span class="stop-pin" aria-hidden="true">{{ forloop.index }}</span>
           <div class="stop-body">
             <p class="stop-who"><a href="#{{ t.id }}">{{ t.meerkat[lang] }}</a> <span>{{ t.name }} · {{ t.place[lang] }}</span></p>
             <p class="stop-text">{{ s.text[lang] }}</p>
           </div>
-          <strong class="stop-figure{% if s.figure == 'NO-GO' %} is-stop{% endif %}">{{ s.figure }}</strong>
+          {%- if s.figure[lang] %}{% assign fig = s.figure[lang] %}{% else %}{% assign fig = s.figure %}{% endif %}
+          <strong class="stop-figure{% if fig == 'NO-GO' %} is-stop{% endif %}">{{ fig }}</strong>
         </li>
         {%- endfor %}
       </ol>

@@ -14,7 +14,7 @@ stamp:
   ko: "중복?"
 steps:
   - id: arche
-    figure: "2 files"
+    figure: { en: "2 files", ko: "파일 2개" }
     text:
       en: "Mapped the report code and the SQL that sums the orders."
       ko: "보고서 코드와 주문을 합산하는 SQL을 찾았습니다."
