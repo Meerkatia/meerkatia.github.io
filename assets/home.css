@@ -132,6 +132,8 @@ a:focus-visible { outline: 2px solid var(--fons); outline-offset: 3px; border-ra
 .tool-name h3 a:hover { text-decoration: underline; }
 .tool-name h3 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
 .tool-name p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.tool-name .tool-motto, .doc-motto { font-style: italic; font-size: 0.9rem; color: var(--muted); }
+.doc-motto { margin: -0.4rem 0 0.8rem; }
 .tool-fons h3 { color: var(--fons); }
 .tool-de-arsenal h3 { color: var(--arsenal); }
 .tool-arche h3 { color: var(--arche); }

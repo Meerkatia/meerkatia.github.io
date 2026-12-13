@@ -32,6 +32,6 @@ Linux 또는 macOS에서 Bash, Python 3.11 이상, Git, fons와 DE Arsenal CLI�
 | before.csv | fons · 4 orders / 176.49 |
 | after-1.csv, after-2.csv | DE Arsenal + fons · 3 orders / 159.49 |
 | orders/index.html | Static report / 집계된 매출만 표시하는 페이지 |
-| review.html | Guardmeerkat · local scanner findings / 정적 검사 결과 |
+| review.html | Guardmeerkat · NO-GO: VITE_STRIPE_SECRET_KEY in dashboard/dashboard.js / 브라우저로 새는 Stripe 키 |
 
 The script prints its temporary directory and keeps these outputs there. It registers only project-local sources. The scanner does not test a running service. Review any findings before sharing the report.
