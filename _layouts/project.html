@@ -11,6 +11,7 @@ layout: base
     <h1>{{ t.name }}</h1>
     <p class="doc-dek">{{ t.tagline[lang] }}</p>
     <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{% if lang == "ko" and l.ko %}{{ l.ko }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</p>
+    {% if page.project == 'arche' %}<p><a href="{{ pre }}/impact/">{% if lang == 'ko' %}설치 없이 SQL 한 줄 바꿔보기 →{% else %}Try a SQL change without installing Arche →{% endif %}</a></p>{% endif %}
     {% include quickstart.html %}
   </header>
   <div class="prose">
