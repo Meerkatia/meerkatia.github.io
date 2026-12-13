@@ -1,10 +1,10 @@
-[![Meerkatia](assets/meerkatia/wordmark.svg)](https://kooeric.github.io/)
+[![Meerkatia](assets/meerkatia/wordmark.svg)](https://meerkatia.github.io/)
 
-[![Meerkatia — the map room, aqueduct, workshop and watchtower](assets/meerkatia/city.webp)](https://kooeric.github.io/)
+[![Meerkatia — the map room, aqueduct, workshop and watchtower](assets/meerkatia/city.webp)](https://meerkatia.github.io/)
 
 Open-source developer tools by KooEric. The Claude Code marketplace ID remains `kooeric`.
 
-[English](https://kooeric.github.io/) · [한국어](https://kooeric.github.io/ko/) · [Daily sales demo / 주문 데이터 데모](_demo/README.md)
+[English](https://meerkatia.github.io/) · [한국어](https://meerkatia.github.io/ko/) · [Daily sales demo / 주문 데이터 데모](_demo/README.md)
 
 ## Claude Code
 
@@ -12,7 +12,7 @@ Register once in Claude Code, then choose any install line.
 Claude Code 대화창에서 한 번 등록한 뒤 필요한 도구만 설치하세요.
 
 ```text
-/plugin marketplace add https://github.com/KooEric/KooEric.github.io.git
+/plugin marketplace add https://github.com/Meerkatia/meerkatia.github.io.git
 ```
 
 ```text
