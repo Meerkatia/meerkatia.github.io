@@ -21,11 +21,15 @@
 {%- endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{%- comment %} Load the web fonts without blocking the first paint; text shows in the fallback font until they arrive. {% endcomment %}
-{%- capture fonts %}https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap{% endcapture %}
-<link rel="preload" as="style" href="{{ fonts }}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+{%- comment %} Load the web fonts without blocking the first paint; text shows in the fallback font until they arrive.
+Pretendard (SIL OFL 1.1) is split by unicode-range, so a page downloads only the glyphs it uses. {% endcomment %}
+{%- capture fonts %}https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap{% endcapture %}
+{%- capture pretendard %}https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css{% endcapture %}
+<link rel="preload" as="style" href="{{ pretendard }}" crossorigin>
+<link rel="stylesheet" href="{{ pretendard }}" media="print" onload="this.media='all'" crossorigin>
 <link rel="stylesheet" href="{{ fonts }}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="{{ fonts }}"></noscript>
+<noscript><link rel="stylesheet" href="{{ pretendard }}"><link rel="stylesheet" href="{{ fonts }}"></noscript>
 <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
 {%- feed_meta %}
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/rss.xml' | absolute_url }}">

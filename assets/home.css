@@ -10,8 +10,8 @@
   --fons: #265fa7;
   --arsenal: #236e47;
   --arche: #7353c2;
-  --sans: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", "Pretendard Variable", ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -56,7 +56,7 @@ a:focus-visible { outline: 2px solid var(--fons); outline-offset: 3px; border-ra
 .pin {
   position: absolute; top: 62%; left: calc(var(--start) + 12.5%); transform: translate(-50%,-50%);
   display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
-  background: var(--accent); color: white; border: 2px solid white; font: bold 1rem Georgia,serif;
+  background: var(--accent); color: white; border: 2px solid white; font: 700 1rem var(--sans);
   box-shadow: 0 2px 6px #38220b66;
 }
 .pick:is(:hover,:focus-visible) strong { text-decoration: underline; }
@@ -305,7 +305,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
 
 /* Demo 01 as a case the four meerkats solve (_data/demo.yml) */
 .case, .gate { margin: clamp(3rem, 7vw, 5rem) 0; word-break: keep-all; }
-.case h2, .gate h2, .results h2 { font-family: Georgia, "Noto Serif KR", serif; letter-spacing: -.02em; }
+.case h2, .gate h2, .results h2 { font-family: var(--sans); font-weight: 800; letter-spacing: -.035em; }
 .case-tag { margin: 0 0 .5rem; color: #893821; font-weight: 600; font-size: .95rem; }
 .case h2 { margin: 0; color: #592918; font-size: clamp(2rem, 4.8vw, 3.1rem); line-height: 1.12; text-wrap: balance; }
 .case-lede { max-width: 58ch; margin: .8rem 0 1.6rem; color: var(--muted); font-size: 1.05rem; }
@@ -334,7 +334,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code); pad
 #try-orders tr.dropped td { color: #b2a28c; text-decoration: line-through; text-decoration-color: #b23a1f; background: #fffdf8; }
 .stamp {
   display: inline-block; margin-left: .5rem; padding: 0 .4rem; transform: rotate(-8deg);
-  border: 2px solid #b23a1f; border-radius: 5px; color: #b23a1f; font: italic 700 .8rem/1.5 Georgia, serif;
+  border: 2px solid #b23a1f; border-radius: 5px; color: #b23a1f; font: 800 .78rem/1.5 var(--sans);
 }
 tr.dropped .stamp { display: none; }
 .receipt-total { margin: .9rem 0 0; padding-top: .7rem; border-top: 3px double var(--ink); text-align: right; }
@@ -354,10 +354,10 @@ tr.dropped .stamp { display: none; }
 .stop-pin {
   position: absolute; left: 44px; top: calc(50% + 12px); display: grid; place-items: center;
   width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); color: white;
-  border: 2px solid white; font: bold .78rem Georgia, serif;
+  border: 2px solid white; font: 700 .76rem var(--sans);
 }
 .stop-body p { margin: 0; }
-.stop-who a { color: var(--accent); font: 700 1.15rem Georgia, serif; text-decoration: none; }
+.stop-who a { color: var(--accent); font: 800 1.15rem var(--sans); letter-spacing: -.02em; text-decoration: none; }
 .stop-who a:hover { text-decoration: underline; }
 .stop-who span { margin-left: .35rem; color: var(--muted); font-size: .8rem; }
 .stop-text { font-size: .93rem; line-height: 1.55; }
@@ -397,7 +397,7 @@ tr.dropped .stamp { display: none; }
 .gate-steps > li { counter-increment: gate; position: relative; padding: 0 0 1.6rem 3.2rem; }
 .gate-steps > li::before {
   content: counter(gate); position: absolute; left: 0; top: -.15rem; display: grid; place-items: center;
-  width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid #6b8193; color: #fff4e4; font: 700 1rem Georgia, serif;
+  width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid #6b8193; color: #fff4e4; font: 700 1rem var(--sans);
 }
 .gate-steps > li:not(:last-child)::after { content: ""; position: absolute; left: 1.02rem; top: 2.2rem; bottom: .4rem; border-left: 1.5px dashed var(--gate-line); }
 .gate-step { margin: 0 0 .7rem; color: #fff4e4 !important; font-weight: 600; }
