@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons, arche
 alt: /ko/projects/fons/blog/token-savings-benchmark-trap/
-title: "66% fewer tokens, and 24% more, from the same tool"
+title: "How session boundaries changed the token count for fons"
 date: 2026-12-11 22:10:00 +0900
 lang: en
 permalink: /projects/fons/blog/token-savings-benchmark-trap/

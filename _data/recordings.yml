@@ -1,0 +1,24 @@
+- id: claude
+  label: Claude Code
+  ko: 마켓플레이스를 등록하고 arche를 설치합니다.
+  en: Register the marketplace and install arche.
+- id: codex
+  label: Codex CLI
+  ko: arche를 설치하고 플러그인 경로를 확인합니다.
+  en: Install arche and locate its plugin directory.
+- id: arche
+  label: arche
+  ko: 파일 두 개를 분석하고 매출 계산식의 출처를 추적합니다. 연결 상태는 추정입니다.
+  en: Map two files and inspect the inferred link from sales.amount to revenue.
+- id: fons
+  label: fons
+  ko: 주문 네 줄의 합계는 176.49달러입니다. 주문 2번이 두 번 나옵니다.
+  en: Four rows total $176.49. Order 2 appears twice.
+- id: de-arsenal
+  label: de arsenal
+  ko: 같은 배치를 두 번 실행합니다. 두 번 모두 세 건, 159.49달러입니다.
+  en: Run the batch twice. Both outputs contain three orders totaling $159.49.
+- id: guardmeerkat
+  label: guardmeerkat
+  ko: 샘플 코드에서 브라우저에 노출될 수 있는 환경 변수를 찾아 출시 보류를 권고합니다.
+  en: The scanner flags a public environment variable in the sample dashboard and recommends holding the release.

@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons, arche, DE Arsenal
 alt: /projects/fons/blog/agent-token-benchmark/
-title: "MCP로 연결한 AI 데이터 에이전트 1편: 하네스와 실제 데이터 테스트"
+title: "Claude Code로 앱 데이터 질문 8개를 세 번씩 풀어 봤습니다"
 date: 2026-12-09 14:00:00 +0900
 lang: ko
 permalink: /ko/projects/fons/blog/agent-token-benchmark/

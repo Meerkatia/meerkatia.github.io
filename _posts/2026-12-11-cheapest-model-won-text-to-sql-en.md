@@ -3,7 +3,7 @@ layout: post
 project: de-arsenal
 project_name: DE Arsenal, Augur
 alt: /ko/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
-title: "The model that cost 61 times more got more answers wrong. I read all 17 misses"
+title: "17 wrong answers from three models on 42 text-to-SQL tasks"
 date: 2026-12-11 23:30:00 +0900
 lang: en
 permalink: /projects/de-arsenal/blog/cheapest-model-won-text-to-sql/

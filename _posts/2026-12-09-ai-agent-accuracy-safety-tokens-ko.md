@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons, arche, DE Arsenal
 alt: /projects/fons/blog/ai-agent-accuracy-safety-tokens/
-title: "MCP로 연결한 AI 데이터 에이전트 2편: 정확도, 개인 정보, SQL 변경 검증, 토큰"
+title: "DB만 읽은 에이전트가 앱 지표 18개를 모두 틀린 이유"
 date: 2026-12-09 14:10:00 +0900
 lang: ko
 permalink: /ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/

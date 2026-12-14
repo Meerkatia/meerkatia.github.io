@@ -3,9 +3,9 @@ layout: project
 project: fons
 lang: ko
 alt: /projects/fons/
-title: "fons: 여러 데이터 소스를 SQL 한 번으로 조회하는 CLI와 MCP 서버"
+title: "fons · 파일과 DB를 SQL로 조회"
 image: /assets/launch/social/fons.png
-description: "fons는 데이터 소스를 한 번 등록해 두면 SQL 한 문장으로 조회하고 조인할 수 있게 해 주고, MCP로 AI 에이전트에게 읽기 전용 접근을 제공합니다."
+description: "CSV와 데이터베이스 테이블을 SQL 한 문장으로 조인합니다. CLI에 파일과 DB를 등록합니다. 에이전트가 MCP로 조회할 때는 소스마다 읽을 수 있는 테이블과 가릴 컬럼을 정할 수 있습니다."
 ---
 
 <figure class="gif">

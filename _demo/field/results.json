@@ -1,0 +1,74 @@
+{
+  "arche": {
+    "claude": {
+      "plugins/arche/skills/arche/SKILL.md": "0ef3a2932668cae9b5002021ebd9e046334497c961ea9f83688fd034f384ada0"
+    },
+    "codex": {
+      "plugins/arche/skills/arche/SKILL.md": "0ef3a2932668cae9b5002021ebd9e046334497c961ea9f83688fd034f384ada0"
+    },
+    "identical": true
+  },
+  "fons": {
+    "claude": {
+      "plugins/fons/skills/fons/SKILL.md": "9e26442d0e30aa96158630c29bd1689f07473873e37eecbf08d40c7d233b3658"
+    },
+    "codex": {
+      "plugins/fons/skills/fons/SKILL.md": "9e26442d0e30aa96158630c29bd1689f07473873e37eecbf08d40c7d233b3658"
+    },
+    "identical": true
+  },
+  "de-arsenal": {
+    "claude": {
+      "plugins/de-arsenal/skills/ask/SKILL.md": "a45f7a54e26996b92e8cfbf94ad298b2f17deb2e915aa5e0f85b89bb3489ce10",
+      "plugins/de-arsenal/skills/detect/SKILL.md": "812b812a21edd55e6f59809bb476b4af41ff3c752968a2db7f3785e32ca7ec55",
+      "plugins/de-arsenal/skills/dispatch/SKILL.md": "4807d878aab2e9272765cc28741ad6a31e963ba7db2dd5cd60bcea61eeb80fa8",
+      "plugins/de-arsenal/skills/doctor/SKILL.md": "4b196265337fb3a466c006e0a9a8b3d87e9cc3ba78debb519e03bb2a2aa134bf",
+      "plugins/de-arsenal/skills/evaluate/SKILL.md": "bbc2bfed9989dfdcc92ea627d4faa9456c72b4abc0691e57b93868e73bdb80cd",
+      "plugins/de-arsenal/skills/ingest/SKILL.md": "a2294a233aaa98430d258edea4086b3bd889748b03c534a562b145bc26268415",
+      "plugins/de-arsenal/skills/operate/SKILL.md": "62eec7938311121015ca6c1b14a4e60848132ab395107d363d49d6cfbff16c32",
+      "plugins/de-arsenal/skills/start/SKILL.md": "4d4e0a3cc15db764bb86545b711883a762eccfefadd9b9d8db07ec27433ba96e",
+      "plugins/de-arsenal/skills/stream/SKILL.md": "15c5d9080254149fcdc123693f5d58688656d491d9af0c4bece50227500df0fc",
+      "plugins/de-arsenal/skills/transform/SKILL.md": "4527dad274cbd618512090aa8d3e2ad9d845786597276df3365c0968deae7637",
+      "plugins/de-arsenal/skills/trust/SKILL.md": "b1fd0f52eb8b7a202e9ad00871934382cf3893b776b0b2927ca81a7fc1f3cae4",
+      "plugins/de-arsenal/skills/verify/SKILL.md": "e3d4c73263943b23ee531ff500152ce3be61d0c08909da63d3cb5c6189cadb53"
+    },
+    "codex": {
+      "plugins/de-arsenal/skills/de-arsenal/SKILL.md": "b5cbc9d111382996fcb9e09b7bf4238051c38e50c975320ed5956533f1ad18fb"
+    },
+    "identical": false
+  },
+  "guardmeerkat": {
+    "claude": {
+      "skills/guardmeerkat/SKILL.md": "d63c3c107aaa35cacc1ef75c7b116fecd5a67a07668d79ab45355d5b37fc6ee3"
+    },
+    "codex": {
+      "plugins/guardmeerkat/skills/guardmeerkat/SKILL.md": "d63c3c107aaa35cacc1ef75c7b116fecd5a67a07668d79ab45355d5b37fc6ee3"
+    },
+    "identical": true
+  },
+  "email": [
+    "id,email\n1,•••\n2,•••",
+    "id,email\n1,•••\n2,•••"
+  ],
+  "contact_ref": [
+    "id,contact_ref\n1,a@example.invalid\n2,b@example.invalid",
+    "id,contact_ref\n1,•••\n2,•••"
+  ],
+  "pipeline": [
+    [
+      4,
+      3,
+      17649
+    ],
+    [
+      3,
+      3,
+      15949
+    ],
+    [
+      3,
+      3,
+      15949
+    ]
+  ]
+}

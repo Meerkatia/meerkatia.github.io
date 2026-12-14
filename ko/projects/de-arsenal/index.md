@@ -3,9 +3,9 @@ layout: project
 project: de-arsenal
 lang: ko
 alt: /projects/de-arsenal/
-title: "DE Arsenal: 이어서 실행되는 데이터 파이프라인과 SQL 결과 비교"
+title: "de arsenal · 데이터 파이프라인과 SQL 결과 비교"
 image: /assets/launch/social/de-arsenal.png
-description: "DE Arsenal은 중간에 멈춰도 이어서 실행되는 데이터 파이프라인으로, AI가 바꾼 SQL의 결과까지 게시 전에 확인할 수 있습니다."
+description: "새 배치를 게시하기 전에 기존 데이터와 비교합니다. 파일, API 응답, DB에서 읽은 데이터를 Parquet로 저장하고 DuckDB로 변환합니다. Libra는 SQL 변경 전후의 행 수와 값이 달라진 컬럼을 보여 줍니다."
 ---
 
 <figure class="gif">

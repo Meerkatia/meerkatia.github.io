@@ -3,9 +3,9 @@ layout: project
 project: fons
 lang: en
 alt: /ko/projects/fons/
-title: "fons: query any data source with SQL, read-only MCP for agents"
+title: "fons · SQL across files and databases"
 image: /assets/launch/social/fons.png
-description: "fons registers a data source once so you can query or join it in a single SQL statement, and gives AI agents read-only access over MCP."
+description: "Join a CSV and a database table in one SQL query. Register sources with the CLI. The MCP server gives agents read-only access with source-specific limits and masking."
 ---
 
 <figure class="gif">

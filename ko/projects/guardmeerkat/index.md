@@ -4,8 +4,8 @@ project: guardmeerkat
 image: /assets/launch/social/guardmeerkat.png
 lang: ko
 alt: /projects/guardmeerkat/
-title: "Guardmeerkat · 출시 전 앱과 스킬 보안 점검"
-description: "앱 코드와 설치할 스킬을 검토하고, 확인된 위험과 수정 방법을 살펴봅니다."
+title: "guardmeerkat · 앱과 스킬 보안 점검"
+description: "앱 코드와 스킬에서 키 노출과 접근 권한 문제를 점검합니다. 에이전트가 검사 결과를 코드와 대조해 근거와 수정 방법을 알려 줍니다. 저장소에 없는 운영 설정은 따로 확인해야 합니다."
 ---
 
 ## 첫 점검

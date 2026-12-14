@@ -1,0 +1,617 @@
+{
+  "arche": {
+    "seeds": [
+      "col:orders.customer_id"
+    ],
+    "affected": [
+      "col:customer.customer_id",
+      "col:reporting.account"
+    ]
+  },
+  "self": {
+    "fons": "buyer,recipient,price",
+    "sqlite": {
+      "before": {
+        "Ada": 100,
+        "Ben": 60
+      },
+      "after": {
+        "Ada": 100,
+        "Ben": 60
+      }
+    },
+    "by_account": {
+      "engine": "sqlite",
+      "verified": true,
+      "before_label": "before.sql",
+      "after_label": "after.sql",
+      "key": [
+        "account"
+      ],
+      "before": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "account": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "value": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 160.0,
+            "min": 60.0,
+            "max": 100.0
+          }
+        }
+      },
+      "after": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "account": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "value": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 160.0,
+            "min": 60.0,
+            "max": 100.0
+          }
+        }
+      },
+      "schema": {
+        "added": [],
+        "removed": [],
+        "retyped": []
+      },
+      "keys": {
+        "only_before": 0,
+        "only_after": 0,
+        "in_both": 2
+      },
+      "changes": {
+        "compared_keys": 2,
+        "changed_rows": 0,
+        "columns": {
+          "value": 0
+        },
+        "not_compared": []
+      },
+      "likely_causes": null,
+      "contract": null,
+      "metrics": {
+        "rows_before": 2,
+        "rows_after": 2,
+        "rows_delta": 0,
+        "null_keys_before": 0,
+        "null_keys": 0,
+        "dup_keys_before": 0,
+        "dup_keys": 0,
+        "columns_added": 0,
+        "columns_removed": 0,
+        "columns_retyped": 0,
+        "only_before": 0.0,
+        "only_after": 0.0,
+        "in_both": 2.0,
+        "changed_rows": 0
+      },
+      "failed": []
+    },
+    "by_order": {
+      "engine": "sqlite",
+      "verified": true,
+      "before_label": "original.sql",
+      "after_label": "candidate.sql",
+      "key": [
+        "order_id"
+      ],
+      "before": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "order_id": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 3.0,
+            "min": 1.0,
+            "max": 2.0
+          },
+          "customer_id": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "price": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 160.0,
+            "min": 60.0,
+            "max": 100.0
+          }
+        }
+      },
+      "after": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "order_id": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 3.0,
+            "min": 1.0,
+            "max": 2.0
+          },
+          "customer_id": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "price": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 160.0,
+            "min": 60.0,
+            "max": 100.0
+          }
+        }
+      },
+      "schema": {
+        "added": [],
+        "removed": [],
+        "retyped": []
+      },
+      "keys": {
+        "only_before": 0,
+        "only_after": 0,
+        "in_both": 2
+      },
+      "changes": {
+        "compared_keys": 2,
+        "changed_rows": 0,
+        "columns": {
+          "customer_id": 0,
+          "price": 0
+        },
+        "not_compared": []
+      },
+      "likely_causes": null,
+      "contract": null,
+      "metrics": {
+        "rows_before": 2,
+        "rows_after": 2,
+        "rows_delta": 0,
+        "null_keys_before": 0,
+        "null_keys": 0,
+        "dup_keys_before": 0,
+        "dup_keys": 0,
+        "columns_added": 0,
+        "columns_removed": 0,
+        "columns_retyped": 0,
+        "only_before": 0.0,
+        "only_after": 0.0,
+        "in_both": 2.0,
+        "changed_rows": 0
+      },
+      "failed": []
+    }
+  },
+  "equal": {
+    "fons": "buyer,recipient,price\nAda,Ben,20\nBen,Ada,20",
+    "sqlite": {
+      "before": {
+        "Ada": 120,
+        "Ben": 80
+      },
+      "after": {
+        "Ada": 120,
+        "Ben": 80
+      }
+    },
+    "by_account": {
+      "engine": "sqlite",
+      "verified": true,
+      "before_label": "before.sql",
+      "after_label": "after.sql",
+      "key": [
+        "account"
+      ],
+      "before": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "account": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "value": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 200.0,
+            "min": 80.0,
+            "max": 120.0
+          }
+        }
+      },
+      "after": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "account": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "value": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 200.0,
+            "min": 80.0,
+            "max": 120.0
+          }
+        }
+      },
+      "schema": {
+        "added": [],
+        "removed": [],
+        "retyped": []
+      },
+      "keys": {
+        "only_before": 0,
+        "only_after": 0,
+        "in_both": 2
+      },
+      "changes": {
+        "compared_keys": 2,
+        "changed_rows": 0,
+        "columns": {
+          "value": 0
+        },
+        "not_compared": []
+      },
+      "likely_causes": null,
+      "contract": null,
+      "metrics": {
+        "rows_before": 2,
+        "rows_after": 2,
+        "rows_delta": 0,
+        "null_keys_before": 0,
+        "null_keys": 0,
+        "dup_keys_before": 0,
+        "dup_keys": 0,
+        "columns_added": 0,
+        "columns_removed": 0,
+        "columns_retyped": 0,
+        "only_before": 0.0,
+        "only_after": 0.0,
+        "in_both": 2.0,
+        "changed_rows": 0
+      },
+      "failed": []
+    },
+    "by_order": {
+      "engine": "sqlite",
+      "verified": true,
+      "before_label": "original.sql",
+      "after_label": "candidate.sql",
+      "key": [
+        "order_id"
+      ],
+      "before": {
+        "rows": 4,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "order_id": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 4,
+            "sum": 10.0,
+            "min": 1.0,
+            "max": 4.0
+          },
+          "customer_id": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "price": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 3,
+            "sum": 200.0,
+            "min": 20.0,
+            "max": 100.0
+          }
+        }
+      },
+      "after": {
+        "rows": 4,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "order_id": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 4,
+            "sum": 10.0,
+            "min": 1.0,
+            "max": 4.0
+          },
+          "customer_id": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "price": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 3,
+            "sum": 200.0,
+            "min": 20.0,
+            "max": 100.0
+          }
+        }
+      },
+      "schema": {
+        "added": [],
+        "removed": [],
+        "retyped": []
+      },
+      "keys": {
+        "only_before": 0,
+        "only_after": 0,
+        "in_both": 4
+      },
+      "changes": {
+        "compared_keys": 4,
+        "changed_rows": 2,
+        "columns": {
+          "customer_id": 2,
+          "price": 0
+        },
+        "not_compared": []
+      },
+      "likely_causes": null,
+      "contract": null,
+      "metrics": {
+        "rows_before": 4,
+        "rows_after": 4,
+        "rows_delta": 0,
+        "null_keys_before": 0,
+        "null_keys": 0,
+        "dup_keys_before": 0,
+        "dup_keys": 0,
+        "columns_added": 0,
+        "columns_removed": 0,
+        "columns_retyped": 0,
+        "only_before": 0.0,
+        "only_after": 0.0,
+        "in_both": 4.0,
+        "changed_rows": 2
+      },
+      "failed": []
+    }
+  },
+  "unequal": {
+    "fons": "buyer,recipient,price\nAda,Ben,30\nBen,Ada,10",
+    "sqlite": {
+      "before": {
+        "Ada": 130,
+        "Ben": 70
+      },
+      "after": {
+        "Ada": 110,
+        "Ben": 90
+      }
+    },
+    "by_account": {
+      "engine": "sqlite",
+      "verified": true,
+      "before_label": "before.sql",
+      "after_label": "after.sql",
+      "key": [
+        "account"
+      ],
+      "before": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "account": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "value": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 200.0,
+            "min": 70.0,
+            "max": 130.0
+          }
+        }
+      },
+      "after": {
+        "rows": 2,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "account": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "value": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 2,
+            "sum": 200.0,
+            "min": 90.0,
+            "max": 110.0
+          }
+        }
+      },
+      "schema": {
+        "added": [],
+        "removed": [],
+        "retyped": []
+      },
+      "keys": {
+        "only_before": 0,
+        "only_after": 0,
+        "in_both": 2
+      },
+      "changes": {
+        "compared_keys": 2,
+        "changed_rows": 2,
+        "columns": {
+          "value": 2
+        },
+        "not_compared": []
+      },
+      "likely_causes": null,
+      "contract": null,
+      "metrics": {
+        "rows_before": 2,
+        "rows_after": 2,
+        "rows_delta": 0,
+        "null_keys_before": 0,
+        "null_keys": 0,
+        "dup_keys_before": 0,
+        "dup_keys": 0,
+        "columns_added": 0,
+        "columns_removed": 0,
+        "columns_retyped": 0,
+        "only_before": 0.0,
+        "only_after": 0.0,
+        "in_both": 2.0,
+        "changed_rows": 2
+      },
+      "failed": []
+    },
+    "by_order": {
+      "engine": "sqlite",
+      "verified": true,
+      "before_label": "original.sql",
+      "after_label": "candidate.sql",
+      "key": [
+        "order_id"
+      ],
+      "before": {
+        "rows": 4,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "order_id": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 4,
+            "sum": 10.0,
+            "min": 1.0,
+            "max": 4.0
+          },
+          "customer_id": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "price": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 4,
+            "sum": 200.0,
+            "min": 10.0,
+            "max": 100.0
+          }
+        }
+      },
+      "after": {
+        "rows": 4,
+        "null_keys": 0,
+        "duplicate_keys": 0,
+        "columns": {
+          "order_id": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 4,
+            "sum": 10.0,
+            "min": 1.0,
+            "max": 4.0
+          },
+          "customer_id": {
+            "type": "VARCHAR",
+            "nulls": 0,
+            "distinct_approx": 2
+          },
+          "price": {
+            "type": "BIGINT",
+            "nulls": 0,
+            "distinct_approx": 4,
+            "sum": 200.0,
+            "min": 10.0,
+            "max": 100.0
+          }
+        }
+      },
+      "schema": {
+        "added": [],
+        "removed": [],
+        "retyped": []
+      },
+      "keys": {
+        "only_before": 0,
+        "only_after": 0,
+        "in_both": 4
+      },
+      "changes": {
+        "compared_keys": 4,
+        "changed_rows": 2,
+        "columns": {
+          "customer_id": 2,
+          "price": 0
+        },
+        "not_compared": []
+      },
+      "likely_causes": null,
+      "contract": null,
+      "metrics": {
+        "rows_before": 4,
+        "rows_after": 4,
+        "rows_delta": 0,
+        "null_keys_before": 0,
+        "null_keys": 0,
+        "dup_keys_before": 0,
+        "dup_keys": 0,
+        "columns_added": 0,
+        "columns_removed": 0,
+        "columns_retyped": 0,
+        "only_before": 0.0,
+        "only_after": 0.0,
+        "in_both": 4.0,
+        "changed_rows": 2
+      },
+      "failed": []
+    }
+  }
+}

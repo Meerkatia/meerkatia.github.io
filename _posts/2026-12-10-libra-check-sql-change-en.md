@@ -3,7 +3,7 @@ layout: post
 project: de-arsenal
 project_name: DE Arsenal, Libra
 alt: /ko/projects/de-arsenal/blog/libra-check-sql-change/
-title: "Libra: see what a SQL change does to the result before you merge it"
+title: "Removing a returns filter changed sales but left all 9,978 customers"
 date: 2026-12-10 14:30:00 +0900
 lang: en
 permalink: /projects/de-arsenal/blog/libra-check-sql-change/

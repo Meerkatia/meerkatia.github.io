@@ -1,0 +1,69 @@
+name: Verify published sitemap
+on:
+  workflow_dispatch:
+  page_build:
+  schedule:
+    - cron: '19 2 * * 1'
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify public XML, links and ownership tag
+        run: |
+          python3 - <<'PY'
+          import os, time, urllib.request, xml.etree.ElementTree as ET
+          site = 'https://meerkatia.github.io/'
+          def read(path):
+              with urllib.request.urlopen(site + path, timeout=15) as r:
+                  print(r.url, r.status, r.headers.get_content_type(), flush=True)
+                  assert r.status == 200 and r.url.startswith(site)
+                  return r.read().decode()
+          for attempt in range(6):
+              try:
+                  xml = ET.fromstring(read('sitemap.xml'))
+                  ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+                  assert xml.tag == ns+'urlset', xml.tag
+                  urls = [e.text for e in xml.findall(ns+'url/'+ns+'loc')]
+                  print('URLs',len(urls),urls,flush=True)
+                  assert all(u.startswith(site) for u in urls)
+                  assert site in urls and site+'ko/' in urls
+                  assert site+'sitemap.xml' in read('robots.txt')
+                  assert '6E4853E1F72794A9DA48A08B3C0291DE' in read('').split('</head>')[0]
+                  for lang in ('', 'ko/'):
+                      home = read(lang)
+                      assert 'id="terminal"' in home
+                      for clip in ('arche', 'fons', 'de-arsenal', 'guardmeerkat', 'claude', 'codex'):
+                          gif = 'assets/terminal/' + clip + '.gif'
+                          assert '/'+gif in home
+                          if lang == '':
+                              with urllib.request.urlopen(site + gif, timeout=15) as response:
+                                  assert response.read(6) == b'GIF89a', gif
+                      articles = (
+                          'projects/arche/blog/same-skill/',
+                          'projects/arche/blog/sql-review-key/',
+                          'projects/de-arsenal/blog/second-run/',
+                          'projects/fons/blog/cost-per-answer/',
+                          'projects/fons/blog/email-column/',
+                          'projects/guardmeerkat/blog/release-verdicts/',
+                      )
+                      for article in articles:
+                          path = lang + article
+                          assert site+path in urls and '/'+path in home, path
+                          assert '<article class="doc">' in read(path), path
+                      for lab in ('guardmeerkat', 'fons', 'de-arsenal'):
+                          path = lang + 'play/' + lab + '/'
+                          assert site+path in urls and '/'+path in home, path
+                          sample = read(path)
+                          assert '/assets/lab.js?v=' in sample and 'id="chat-'+lab+'"' in sample
+                          assert 'data-session="'+lab+'"' in home
+                          assert lab+'@meerkatia' in sample
+                  with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+                      print(f'Found {len(urls)} sitemap URLs. Checked 12 articles, six lab pages, robots.txt and Bing verification.', file=summary)
+                  break
+              except Exception as error:
+                  print(repr(error),flush=True)
+                  if attempt == 5: raise
+                  time.sleep(20)
+          PY
