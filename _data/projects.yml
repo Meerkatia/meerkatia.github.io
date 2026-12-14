@@ -18,6 +18,7 @@ tools:
     hint: { en: "Open a repository and run /arche:arche.", ko: "저장소를 열고 /arche:arche를 실행하세요." }
     name: arche
     role: {"en": "SQL impact", "ko": "변경 추적"}
+    slogan: { en: "Change one line of SQL. See what it affects.", ko: "SQL 한 줄을 바꾸면, 어디에 영향이 가는지 본다" }
     tagline: {"en": "Trace a SQL edit to the columns and files that depend on it.", "ko": "SQL을 바꿨을 때 함께 검토할 컬럼과 파일을 찾습니다."}
     body: {"en": "The GitHub Action comments on pull requests and distinguishes verified links from inferred ones. The local skill maps dependencies back to source lines.", "ko": "GitHub Action은 PR 댓글에 직접 확인한 연결과 추정한 연결을 구분해 표시합니다. 로컬 스킬로 분석하면 각 연결의 근거가 되는 코드 줄을 볼 수 있습니다."}
     install: |-
@@ -39,6 +40,7 @@ tools:
     hint: { en: "Register a local file with fons add orders orders.csv.", ko: "fons add orders orders.csv로 로컬 파일을 등록하세요." }
     name: fons
     role: {"en": "SQL queries", "ko": "데이터 조회"}
+    slogan: { en: "Query anything. One binary.", ko: "무엇이든 조회한다. 바이너리 하나로" }
     tagline: {"en": "Join a CSV and a database table in one SQL query.", "ko": "CSV와 데이터베이스 테이블을 SQL 한 문장으로 조인합니다."}
     body: {"en": "Register sources with the CLI. The MCP server gives agents read-only access with source-specific limits and masking.", "ko": "CLI에 파일과 DB를 등록합니다. 에이전트가 MCP로 조회할 때는 소스마다 읽을 수 있는 테이블과 가릴 컬럼을 정할 수 있습니다."}
     install: |-
@@ -62,6 +64,7 @@ tools:
     hint: { en: "Try the sample in a new folder. Expect three clean rows.", ko: "새 폴더에서 샘플을 실행하면 정리된 세 행이 남습니다." }
     name: de arsenal
     role: {"en": "Pipelines", "ko": "배치 실행"}
+    slogan: { en: "Your pipeline failed halfway. Pick up where it stopped.", ko: "중간에 멈춘 파이프라인, 멈춘 곳부터 다시 돈다" }
     tagline: {"en": "Compare a new batch with the current data before publishing.", "ko": "새 배치를 게시하기 전에 기존 데이터와 비교합니다."}
     body: {"en": "Load files, API responses and database rows into Parquet. DuckDB runs the transforms. Libra compares the rows and values returned by two SQL queries.", "ko": "파일, API 응답, DB에서 읽은 데이터를 Parquet로 저장하고 DuckDB로 변환합니다. Libra는 SQL 변경 전후의 행 수와 값이 달라진 컬럼을 보여 줍니다."}
     install: |-
@@ -85,6 +88,7 @@ tools:
     hint: { en: "Check for installed, enabled. Start a new thread in the app folder.", ko: "installed, enabled를 확인하고 앱 폴더에서 새 대화를 여세요." }
     name: guardmeerkat
     role: {"en": "Security review", "ko": "보안 점검"}
+    slogan: { en: "Your AI built an app. Is it safe to ship?", ko: "AI가 앱을 만들었다. 지금 출시해도 될까?" }
     tagline: {"en": "Review app code and agent skills for exposed secrets and access issues.", "ko": "앱 코드와 스킬에서 키 노출과 접근 권한 문제를 점검합니다."}
     body: {"en": "The agent checks scanner findings against the code and suggests fixes. Confirm deployment settings separately when the repository lacks that information.", "ko": "에이전트가 검사 결과를 코드와 대조해 근거와 수정 방법을 알려 줍니다. 저장소에 없는 운영 설정은 따로 확인해야 합니다."}
     install: |-
