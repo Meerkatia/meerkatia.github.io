@@ -7,7 +7,7 @@ project_name: "guardmeerkat"
 title: "Why guardmeerkat issued 30 fewer release holds on the same code"
 permalink: "/projects/guardmeerkat/blog/release-verdicts/"
 alt: "/ko/projects/guardmeerkat/blog/release-verdicts/"
-date: "2026-12-14 10:02:00 +0900"
+date: "2026-12-13 10:02:00 +0900"
 description: "A second look at how the scanner handled public signup and invitation-only access in a sample of TypeScript repositories."
 ---
 

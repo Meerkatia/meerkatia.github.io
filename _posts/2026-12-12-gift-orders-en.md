@@ -3,7 +3,7 @@ layout: post
 project: de-arsenal
 project_name: de arsenal · libra
 lang: en
-date: 2026-12-14 09:00:00 +0900
+date: 2026-12-12 09:00:00 +0900
 permalink: /projects/de-arsenal/blog/gift-orders/
 alt: /ko/projects/de-arsenal/blog/gift-orders/
 title: "Two gift orders changed buyers without changing customer totals"

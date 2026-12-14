@@ -3,7 +3,7 @@ layout: post
 project: de-arsenal
 project_name: de arsenal · libra
 lang: ko
-date: 2026-12-14 09:00:00 +0900
+date: 2026-12-12 09:00:00 +0900
 permalink: /ko/projects/de-arsenal/blog/gift-orders/
 alt: /projects/de-arsenal/blog/gift-orders/
 title: "선물 주문 두 건의 구매자가 바뀌어도 고객별 합계는 같았다"

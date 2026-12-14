@@ -7,7 +7,7 @@ project_name: "guardmeerkat"
 title: "검사 규칙을 고치자 출시 보류 판정이 62건에서 32건으로 줄었다"
 permalink: "/ko/projects/guardmeerkat/blog/release-verdicts/"
 alt: "/projects/guardmeerkat/blog/release-verdicts/"
-date: "2026-12-14 10:02:00 +0900"
+date: "2026-12-13 10:02:00 +0900"
 description: "guardmeerkat의 검사 규칙을 고친 뒤 같은 코드에서 판정이 달라진 사례를 살펴봤습니다."
 ---
 
