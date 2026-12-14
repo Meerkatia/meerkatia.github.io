@@ -1,0 +1,13 @@
+<section class="recordings" id="terminal">
+  <h3>{% if lang == 'ko' %}터미널 녹화{% else %}Terminal recordings{% endif %}</h3>
+  <p>{% if lang == 'ko' %}처음 두 편은 Claude Code와 Codex에 arche를 설치하는 과정입니다. 나머지 네 편은 샘플 파일로 스킬의 스크립트와 CLI를 직접 실행했습니다. 모델과의 대화는 포함하지 않았습니다.{% else %}The first two recordings show arche installation. The others run plugin scripts and CLIs on sample files, without model calls.{% endif %}</p>
+  {% for rec in site.data.recordings %}
+  <details name="tty">
+    <summary><b>{{ rec.label }}</b> <span>{{ rec[lang] }}</span></summary>
+    <a href="/assets/terminal/{{ rec.id }}.gif" target="_blank" rel="noopener">{% if lang == 'ko' %}GIF 크게 보기{% else %}Open GIF{% endif %}</a>
+    <a href="/assets/terminal/{{ rec.id }}.png" target="_blank" rel="noopener">{% if lang == 'ko' %}마지막 화면{% else %}Final frame{% endif %}</a>
+    <a href="/assets/terminal/{{ rec.id }}.cast" download>{% if lang == 'ko' %}터미널 기록 저장{% else %}Download recording{% endif %}</a>
+  </details>
+  {% endfor %}
+</section>
+<script defer src="/assets/terminal.js"></script>

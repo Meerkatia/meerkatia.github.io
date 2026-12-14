@@ -33,6 +33,13 @@ jobs:
                   assert '6E4853E1F72794A9DA48A08B3C0291DE' in read('').split('</head>')[0]
                   for lang in ('', 'ko/'):
                       home = read(lang)
+                      assert 'id="terminal"' in home
+                      for clip in ('arche', 'fons', 'de-arsenal', 'guardmeerkat', 'claude', 'codex'):
+                          gif = 'assets/terminal/' + clip + '.gif'
+                          assert '/'+gif in home
+                          if lang == '':
+                              with urllib.request.urlopen(site + gif, timeout=15) as response:
+                                  assert response.read(6) == b'GIF89a', gif
                       articles = (
                           'projects/arche/blog/same-skill/',
                           'projects/arche/blog/sql-review-key/',

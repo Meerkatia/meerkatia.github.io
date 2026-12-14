@@ -5,7 +5,7 @@ layout: base
 {%- assign d = site.data.projects -%}
 {%- if lang == "ko" %}{% assign pre = "/ko" %}{% else %}{% assign pre = "" %}{% endif -%}
 <section class="hero">
-    <div class="kicker">{% if lang == "ko" %}코드 · 데이터 · 보안{% else %}Code · data · security{% endif %}</div>
+    <div class="kicker">{% if lang == "ko" %}Claude Code와 Codex용 오픈 소스 스킬{% else %}Open-source skills for Claude Code and Codex{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
     <p class="promise">{{ d.promise[lang] }}</p>
     <p>{{ d.intro[lang] }}</p>
@@ -70,8 +70,9 @@ layout: base
       </ol>
     </div>
     <p class="case-note">{{ demo.note[lang] }}</p>
+    {% include terminal.html %}
     <details class="case-video">
-      <summary>{% if lang == "ko" %}30초 영상으로 보기{% else %}Watch the 30-second walkthrough{% endif %}</summary>
+      <summary>{% if lang == "ko" %}30초 요약 영상 보기{% else %}Watch the 30-second summary{% endif %}</summary>
       <video controls playsinline preload="none" poster="/assets/launch/social/skills.png" src="/assets/launch/demos/sales.mp4"></video>
       <p>{% if lang == "ko" %}실행 결과를 재구성한 영문 요약 영상입니다.{% else %}An illustrated summary of the run.{% endif %}</p>
     </details>

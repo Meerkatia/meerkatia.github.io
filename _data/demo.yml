@@ -31,8 +31,8 @@ steps:
   - id: guardmeerkat
     figure: "NO-GO"
     text:
-      en: "Read the dashboard that sends revenue to Stripe and stopped the release: VITE_STRIPE_SECRET_KEY would ship to the browser."
-      ko: "매출을 Stripe로 보내는 대시보드를 읽고 출시를 막았습니다. VITE_STRIPE_SECRET_KEY가 브라우저로 나갈 뻔했습니다."
+      en: "Read the dashboard that sends revenue to Stripe and recommended holding the release: VITE_STRIPE_SECRET_KEY would ship to the browser."
+      ko: "매출을 Stripe로 보내는 대시보드를 읽고 출시 보류를 권고했습니다. VITE_STRIPE_SECRET_KEY가 브라우저로 나갈 뻔했습니다."
 note:
   en: "Guardmeerkat's check is static, so it does not cover a live deployment."
   ko: "Guardmeerkat은 코드만 정적으로 검사하므로 운영 중인 배포는 확인하지 않습니다."

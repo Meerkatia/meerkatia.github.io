@@ -2,7 +2,7 @@
 line:
   en: "Meerkatia"
   ko: "Meerkatia"
-promise: {"en": "Open-source skills for Claude Code and Codex", "ko": "Claude Code와 Codex에 설치하는 오픈 소스 스킬"}
+promise: {en: "Check what your AI built. Then trust it.", ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"}
 intro: {"en": "Trace a SQL edit to the reports it affects. Query the source data, rerun a pipeline or review an app before release.", "ko": "SQL을 고친 뒤 어떤 보고서가 달라지는지 추적하세요. 원본 데이터를 조회하고 배치를 다시 돌리거나, 출시 전에 앱 코드를 점검할 수도 있습니다."}
 
 caption: {"en": "In this setup, fons holds the database credentials and applies each source’s access rules before returning results to the agent.", "ko": "이 구성에서는 fons가 DB에 접속합니다. 에이전트는 소스별 접근 정책과 마스킹 규칙을 적용한 결과를 받습니다."}
