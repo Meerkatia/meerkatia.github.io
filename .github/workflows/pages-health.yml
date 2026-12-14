@@ -33,6 +33,18 @@ jobs:
                   assert '6E4853E1F72794A9DA48A08B3C0291DE' in read('').split('</head>')[0]
                   for lang in ('', 'ko/'):
                       home = read(lang)
+                      articles = (
+                          'projects/arche/blog/same-skill/',
+                          'projects/arche/blog/sql-review-key/',
+                          'projects/de-arsenal/blog/second-run/',
+                          'projects/fons/blog/cost-per-answer/',
+                          'projects/fons/blog/email-column/',
+                          'projects/guardmeerkat/blog/release-verdicts/',
+                      )
+                      for article in articles:
+                          path = lang + article
+                          assert site+path in urls and '/'+path in home, path
+                          assert '<article class="doc">' in read(path), path
                       for lab in ('guardmeerkat', 'fons', 'de-arsenal'):
                           path = lang + 'play/' + lab + '/'
                           assert site+path in urls and '/'+path in home, path
@@ -41,7 +53,7 @@ jobs:
                           assert 'data-session="'+lab+'"' in home
                           assert lab+'@meerkatia' in sample
                   with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-                      print(f'Found {len(urls)} sitemap URLs. Checked, six lab pages, robots.txt and Bing verification.', file=summary)
+                      print(f'Found {len(urls)} sitemap URLs. Checked 12 articles, six lab pages, robots.txt and Bing verification.', file=summary)
                   break
               except Exception as error:
                   print(repr(error),flush=True)
