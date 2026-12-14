@@ -1,0 +1,298 @@
+[
+  {
+    "case": "amount",
+    "tool": "Arche",
+    "actual": [
+      "dashboard.sales",
+      "reporting.value"
+    ],
+    "expected": [
+      "dashboard.sales",
+      "reporting.value"
+    ],
+    "passed": true
+  },
+  {
+    "case": "amount",
+    "tool": "SQLGlot",
+    "actual": [
+      "dashboard.sales",
+      "reporting.value"
+    ],
+    "expected": [
+      "dashboard.sales",
+      "reporting.value"
+    ],
+    "passed": true
+  },
+  {
+    "case": "region",
+    "tool": "Arche",
+    "actual": [
+      "dashboard.label"
+    ],
+    "expected": [
+      "dashboard.label"
+    ],
+    "passed": true
+  },
+  {
+    "case": "region",
+    "tool": "SQLGlot",
+    "actual": [
+      "dashboard.label"
+    ],
+    "expected": [
+      "dashboard.label"
+    ],
+    "passed": true
+  },
+  {
+    "case": "customer_id",
+    "tool": "Arche",
+    "actual": [
+      "reporting.account"
+    ],
+    "expected": [
+      "reporting.account"
+    ],
+    "passed": true
+  },
+  {
+    "case": "customer_id",
+    "tool": "SQLGlot",
+    "actual": [
+      "reporting.account"
+    ],
+    "expected": [
+      "reporting.account"
+    ],
+    "passed": true
+  },
+  {
+    "case": "count(*)",
+    "tool": "SQLite",
+    "actual": 4,
+    "expected": 4,
+    "passed": true
+  },
+  {
+    "case": "count(*)",
+    "tool": "fons",
+    "actual": 4.0,
+    "expected": 4,
+    "passed": true
+  },
+  {
+    "case": "count(distinct id)",
+    "tool": "SQLite",
+    "actual": 3,
+    "expected": 3,
+    "passed": true
+  },
+  {
+    "case": "count(distinct id)",
+    "tool": "fons",
+    "actual": 3.0,
+    "expected": 3,
+    "passed": true
+  },
+  {
+    "case": "round(sum(amount)*100)",
+    "tool": "SQLite",
+    "actual": 17649.0,
+    "expected": 17649,
+    "passed": true
+  },
+  {
+    "case": "round(sum(amount)*100)",
+    "tool": "fons",
+    "actual": 17649.0,
+    "expected": 17649,
+    "passed": true
+  },
+  {
+    "case": "run 1",
+    "tool": "DE Arsenal",
+    "actual": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "run 1",
+    "tool": "DuckDB",
+    "actual": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "run 2",
+    "tool": "DE Arsenal",
+    "actual": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "run 2",
+    "tool": "DuckDB",
+    "actual": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        "Alice",
+        4250
+      ],
+      [
+        2,
+        "Bob",
+        1700
+      ],
+      [
+        3,
+        "Carol",
+        9999
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "control",
+    "tool": "Guardmeerkat",
+    "actual": false,
+    "expected": false,
+    "passed": true
+  },
+  {
+    "case": "control",
+    "tool": "detect-secrets",
+    "actual": false,
+    "expected": false,
+    "passed": true
+  },
+  {
+    "case": "synthetic",
+    "tool": "Guardmeerkat",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "case": "synthetic",
+    "tool": "detect-secrets",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  }
+]
