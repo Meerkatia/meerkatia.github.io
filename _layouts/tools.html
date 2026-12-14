@@ -11,7 +11,7 @@ layout: base
     <p>{{ d.intro[lang] }}</p>
     <div class="jump">
       <a href="#install">{% if lang == "ko" %}에이전트에 설치{% else %}Install for your agent{% endif %}</a>
-      <a href="#playground">{% if lang == "ko" %}도구 4개 체험하기{% else %}Try all four tools{% endif %}</a>
+      <a href="#playground">{% if lang == "ko" %}할인 코드 리뷰해 보기{% else %}Review a $20 discount{% endif %}</a>
       <a href="#demo">{% if lang == "ko" %}17달러 차이 찾기{% else %}Find the extra $17{% endif %}</a>
     </div>
   </section>
@@ -26,23 +26,55 @@ layout: base
     </a>
     {% endfor %}
   </nav>
-  <section id="playground" class="suite">
-    <h2>{% if lang == 'ko' %}설치 없이 체험하기{% else %}Try the tools in your browser{% endif %}</h2>
+  {% assign kr = false %}{% if lang == 'ko' %}{% assign kr = true %}{% endif %}
+  <section id="playground" aria-labelledby="challenge-title">
+    <div class="challenge">
+      <div class="brief">
+        <div class="cast"><img src="/assets/meerkatia/arche.webp" alt="" width="44" height="44"> Arche　/　{% if kr %}머지 전 코드 리뷰{% else %}Before you merge{% endif %}</div>
+        <h2 id="challenge-title">{% if kr %}할인액을 뺐습니다.<br>어떤 보고서가 바뀔까요?{% else %}One discount.<br>Which reports change?{% endif %}</h2>
+        <p>{% if kr %}호주 고객 Ada가 120달러짜리 상품에 20달러 쿠폰을 썼습니다. AI가 주문 금액을 계산하는 SQL 한 줄을 고쳤어요.{% else %}Ada in Australia used a $20 coupon on a $120 purchase. Your AI assistant edited one line in the orders query.{% endif %}</p>
+        <div class="patch"><span>orders.sql</span><code>− price AS amount</code><code>+ price - discount AS amount</code></div>
+      </div>
+      <div class="decision">
+        <div id="guess" hidden>
+          <h3>{% if kr %}리뷰할 범위를 골라보세요{% else %}What would you review?{% endif %}</h3>
+          <p>{% if kr %}선택하면 샘플 보고서의 변경 전후가 보입니다.{% else %}Pick an answer to compare the results.{% endif %}</p>
+          <button data-pick="0">{% if kr %}지역별 매출만{% else %}Regional sales only{% endif %}</button>
+          <button data-pick="1">{% if kr %}고객별 구매액만{% else %}Customer spending only{% endif %}</button>
+          <button data-pick="2">{% if kr %}두 보고서 모두{% else %}Both reports{% endif %}</button>
+        </div>
+        <div id="verdict" hidden>
+          <h3 tabindex="-1"></h3>
+          <div class="changes"></div>
+          <p>{% if kr %}두 보고서가 같은 주문 금액을 읽습니다. Arche가 추적한 연결은 파일 4개, 컬럼 4개입니다.{% else %}Both reports read the same order amount. Arche traced four downstream columns across four files.{% endif %}</p>
+          <button id="again">{% if kr %}다시 선택{% else %}Try again{% endif %}</button>
+        </div>
+        <a class="trace" href="{{ pre }}/impact/">{% if kr %}Arche로 SQL 연결 경로 보기{% else %}Trace the SQL with Arche{% endif %} →</a>
+      </div>
+    </div>
+    <script defer src="/assets/impact-data.js"></script>
+    <script defer src="/assets/challenge.js"></script>
+    <h3>{% if kr %}다음엔 어떤 문제를 해결할까요?{% else %}What would you fix next?{% endif %}</h3>
     <div class="play-grid">
-    {% for t in d.tools %}
-      <a href="{{ pre }}{% if t.id == 'arche' %}/impact/{% else %}/play/{{ t.id }}/{% endif %}">
-        <img src="/assets/meerkatia/{{ t.id }}.webp" width="50" height="50" loading="lazy" alt="">
-        <span><strong>{{ t.name }}</strong><br>{% case t.id %}
-        {% when 'arche' %}{% if lang == 'ko' %}SQL 한 줄 바꿔보기{% else %}Trace a SQL change{% endif %}
-        {% when 'fons' %}{% if lang == 'ko' %}주문 데이터에 질문하기{% else %}Ask about orders{% endif %}
-        {% when 'de-arsenal' %}{% if lang == 'ko' %}실패한 작업 재실행하기{% else %}Resume a failed run{% endif %}
-        {% when 'guardmeerkat' %}{% if lang == 'ko' %}앱 출시 전 점검하기{% else %}Review a release{% endif %}
-        {% endcase %} →</span>
+    {% for t in d.tools %}{% unless t.id == 'arche' %}
+      <a href="{{ pre }}/play/{{ t.id }}/">
+        <img src="/assets/meerkatia/{{ t.id }}.webp" width="52" height="52" loading="lazy" alt="">
+        <small>{{ t.name }}</small>
+        {% case t.id %}
+        {% when 'fons' %}
+          <strong>{% if kr %}주문은 3건인데 매출표엔 왜 4건일까요?{% else %}Three orders. Why does the report count four?{% endif %}</strong>
+          <span>{% if kr %}중복 주문 찾기{% else %}Find the duplicate{% endif %} →</span>
+        {% when 'de-arsenal' %}
+          <strong>{% if kr %}매출 집계가 멈췄습니다. 처음부터 다시 돌릴까요?{% else %}The sales job failed. Start from scratch?{% endif %}</strong>
+          <span>{% if kr %}실패한 단계부터 복구{% else %}Resume the run{% endif %} →</span>
+        {% when 'guardmeerkat' %}
+          <strong>{% if kr %}고객 이메일이 로그에 보입니다. 이대로 출시할까요?{% else %}Customer emails in the logs. Ship it?{% endif %}</strong>
+          <span>{% if kr %}출시 전 문제 3개 고치기{% else %}Fix three release risks{% endif %} →</span>
+        {% endcase %}
       </a>
-    {% endfor %}
+    {% endunless %}{% endfor %}
     </div>
   </section>
-
   {%- assign demo = site.data.demo %}
   <section id="demo" class="case" aria-labelledby="demo-title">
     <p class="case-tag">{% if lang == "ko" %}데모 01 · 샘플 데이터{% else %}Demo 01 · sample data{% endif %}</p>
