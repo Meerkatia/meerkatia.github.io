@@ -7,7 +7,7 @@ project_name: "arche"
 title: "Comparing the skill files shipped to Claude Code and Codex"
 permalink: "/projects/arche/blog/same-skill/"
 alt: "/ko/projects/arche/blog/same-skill/"
-date: "2026-12-14 10:01:00 +0900"
+date: "2026-12-13 10:01:00 +0900"
 description: "Three plugins shipped identical SKILL.md files. For de arsenal, Claude Code got 12 task entries and Codex got one combined entry."
 ---
 

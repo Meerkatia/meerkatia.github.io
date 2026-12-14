@@ -7,7 +7,7 @@ project_name: "fons"
 title: "How much review time does $1.75 in model savings buy?"
 permalink: "/projects/fons/blog/cost-per-answer/"
 alt: "/ko/projects/fons/blog/cost-per-answer/"
-date: "2026-12-14 10:00:00 +0900"
+date: "2026-12-12 10:00:00 +0900"
 description: "At an assumed $60 per hour, 105 seconds of extra review would offset the model savings across 24 answers."
 ---
 

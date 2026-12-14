@@ -7,7 +7,7 @@ project_name: "fons"
 title: "모델 비용 1.75달러는 검토 시간으로 몇 분일까?"
 permalink: "/ko/projects/fons/blog/cost-per-answer/"
 alt: "/projects/fons/blog/cost-per-answer/"
-date: "2026-12-14 10:00:00 +0900"
+date: "2026-12-12 10:00:00 +0900"
 description: "24회 질의에서 아낀 모델 비용을 검토자의 시간당 비용과 비교했습니다. 시간당 60달러라면 손익분기점은 105초입니다."
 ---
 

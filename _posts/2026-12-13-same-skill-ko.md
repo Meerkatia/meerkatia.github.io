@@ -7,7 +7,7 @@ project_name: "arche"
 title: "Claude Code와 Codex 패키지에서 달랐던 de arsenal의 스킬 구성"
 permalink: "/ko/projects/arche/blog/same-skill/"
 alt: "/projects/arche/blog/same-skill/"
-date: "2026-12-14 10:01:00 +0900"
+date: "2026-12-13 10:01:00 +0900"
 description: "네 플러그인 중 세 개는 양쪽의 SKILL.md가 일치했습니다. de arsenal은 작업별 지침 12개와 통합 지침 1개로 구성이 달랐습니다."
 ---
 
