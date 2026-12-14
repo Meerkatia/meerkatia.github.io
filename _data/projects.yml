@@ -73,7 +73,7 @@ tools:
     question: { en: "Did the new SQL change the totals?", ko: "SQL을 바꾸면 합계도 달라질까?" }
     environment: "uv · Python 3.11+"
     hint: { en: "Try the sample in a new folder. Expect three clean rows.", ko: "새 폴더에서 샘플을 실행하면 정리된 세 행이 남습니다." }
-    name: DE Arsenal
+    name: de arsenal
     role: { en: "Execute and verify", ko: "실행과 검증" }
     tagline: { en: "Pipelines you can kill, rerun, and check before they publish.", ko: "중간에 멈춰도 이어서 실행되고, 게시 전에 결과를 확인할 수 있는 파이프라인입니다." }
     body:
@@ -99,7 +99,7 @@ tools:
     question: { en: "Is my app safe to launch?", ko: "이 앱을 지금 출시해도 될까?" }
     environment: "Codex CLI · Python 3"
     hint: { en: "Check for installed, enabled. Start a new thread in the app folder.", ko: "installed, enabled를 확인하고 앱 폴더에서 새 대화를 여세요." }
-    name: Guardmeerkat
+    name: guardmeerkat
     role: { en: "Launch review", ko: "출시 전 보안 점검" }
     tagline: { en: "Review app code and agent skills before you ship.", ko: "출시 전에 앱 코드와 에이전트 스킬의 보안 위험을 확인합니다." }
     body:

@@ -207,10 +207,10 @@ claude plugin install arche@meerkatia</code></div>
   </figure>
 
   <section class="posts" id="posts" aria-labelledby="posts-h">
-    <h2 id="posts-h">{% if lang == "ko" %}기술 기록관{% else %}Technical archives{% endif %}</h2>
+    <h2 id="posts-h">blog</h2>
     <ul>
       {%- for post in site.posts %}{% if post.lang == lang %}
-      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.project_name }}</span></li>
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.project_name | downcase }}</span></li>
       {%- endif %}{% endfor %}
     </ul>
   </section>
