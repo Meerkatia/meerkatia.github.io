@@ -437,3 +437,8 @@ tr.dropped .stamp { display: none; }
   .cmd code { font-size: .8rem; }
 }
 .try-prompt { font-size: .95rem; color: var(--muted); word-break: keep-all; }
+
+.play-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:12px; margin-top:1rem }
+.play-grid a { display:flex; align-items:center; gap:14px; padding:14px; background:#fff9ef; border-radius:14px; border:1px solid #ebd7bf; color:#392619; text-decoration:none }
+.play-grid a:hover,.play-grid a:focus-visible { border-color:#a53d21; background:#fff0dc }
+.play-grid img { border-radius:50% }

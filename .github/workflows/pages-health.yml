@@ -13,7 +13,7 @@ jobs:
       - name: Verify public XML, links and ownership tag
         run: |
           python3 - <<'PY'
-          import time, urllib.request, xml.etree.ElementTree as ET
+          import os, time, urllib.request, xml.etree.ElementTree as ET
           site = 'https://meerkatia.github.io/'
           def read(path):
               with urllib.request.urlopen(site + path, timeout=15) as r:
@@ -31,6 +31,14 @@ jobs:
                   assert site in urls and site+'ko/' in urls
                   assert site+'sitemap.xml' in read('robots.txt')
                   assert '6E4853E1F72794A9DA48A08B3C0291DE' in read('').split('</head>')[0]
+                  for lang in ('', 'ko/'):
+                      home = read(lang)
+                      for lab in ('guardmeerkat', 'fons', 'de-arsenal'):
+                          path = lang + 'play/' + lab + '/'
+                          assert site+path in urls and '/'+path in home, path
+                          assert '/assets/lab.js' in read(path)
+                  with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+                      print(f'Found {len(urls)} sitemap URLs. Checked, six lab pages, robots.txt and Bing verification.', file=summary)
                   break
               except Exception as error:
                   print(repr(error),flush=True)

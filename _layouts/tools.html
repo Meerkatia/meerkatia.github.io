@@ -11,7 +11,7 @@ layout: base
     <p>{{ d.intro[lang] }}</p>
     <div class="jump">
       <a href="#install">{% if lang == "ko" %}에이전트에 설치{% else %}Install for your agent{% endif %}</a>
-      <a href="{{ pre }}/impact/">{% if lang == "ko" %}SQL 한 줄 바꿔보기{% else %}Try a SQL change{% endif %}</a>
+      <a href="#playground">{% if lang == "ko" %}도구 4개 체험하기{% else %}Try all four tools{% endif %}</a>
       <a href="#demo">{% if lang == "ko" %}17달러 차이 찾기{% else %}Find the extra $17{% endif %}</a>
     </div>
   </section>
@@ -26,6 +26,22 @@ layout: base
     </a>
     {% endfor %}
   </nav>
+  <section id="playground" class="suite">
+    <h2>{% if lang == 'ko' %}설치 없이 체험하기{% else %}Try the tools in your browser{% endif %}</h2>
+    <div class="play-grid">
+    {% for t in d.tools %}
+      <a href="{{ pre }}{% if t.id == 'arche' %}/impact/{% else %}/play/{{ t.id }}/{% endif %}">
+        <img src="/assets/meerkatia/{{ t.id }}.webp" width="50" height="50" loading="lazy" alt="">
+        <span><strong>{{ t.name }}</strong><br>{% case t.id %}
+        {% when 'arche' %}{% if lang == 'ko' %}SQL 한 줄 바꿔보기{% else %}Trace a SQL change{% endif %}
+        {% when 'fons' %}{% if lang == 'ko' %}주문 데이터에 질문하기{% else %}Ask about orders{% endif %}
+        {% when 'de-arsenal' %}{% if lang == 'ko' %}실패한 작업 재실행하기{% else %}Resume a failed run{% endif %}
+        {% when 'guardmeerkat' %}{% if lang == 'ko' %}앱 출시 전 점검하기{% else %}Review a release{% endif %}
+        {% endcase %} →</span>
+      </a>
+    {% endfor %}
+    </div>
+  </section>
 
   {%- assign demo = site.data.demo %}
   <section id="demo" class="case" aria-labelledby="demo-title">
