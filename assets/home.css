@@ -419,32 +419,40 @@ tr.dropped .stamp { display: none; }
 }
 .try-prompt { font-size: .95rem; color: var(--muted); word-break: keep-all; }
 
-#playground { margin:3rem 0; scroll-margin-top:18px; word-break:keep-all; }
-.challenge { display:grid; grid-template-columns:1fr 1fr; background:#fff; border:1px solid var(--rule); border-radius:22px; overflow:hidden }
-.challenge > div { padding:clamp(20px,3.5vw,40px); min-width:0 }
-.cast { display:flex; gap:12px; align-items:center; color:#6540aa; font-weight:700; font-size:.92rem }
-.cast img,.play-grid img { border-radius:50% }
-.challenge h2 { font-size:clamp(1.45rem,3vw,2.05rem); line-height:1.26; margin:1.1rem 0 .75rem; letter-spacing:-.035em }
-.challenge p { margin:.5rem 0 1.1rem; font-size:1rem; line-height:1.55 }
-.patch { border:1px solid #e2ded7; border-radius:12px; overflow:hidden; font:14px/1.6 var(--mono) }
-.patch > * { display:block; padding:6px 12px }
-.patch code:first-of-type { color:#972b32; background:#fff0ed }
-.patch code:last-child { color:#135c45; background:#e1f8ec }
-.decision { background:#201e31; color:white; display:flex; flex-direction:column; justify-content:center }
-.decision p { color:#d0cde1 }
-.decision h3 { margin:0; font-size:1.3rem; line-height:1.38 }
-.decision button { display:block; background:#312e46; border:1px solid #66627f; border-radius:11px; padding:11px 16px; margin:9px 0; cursor:pointer; width:100%; text-align:left; color:white; font:inherit }
-.decision button:hover,.decision button:focus-visible { background:#493c75; border-color:#c6acff }
-#guess button:after { content:'→'; float:right }
-.trace { margin-top:14px; font-size:.95rem; color:#a0f7d6; font-weight:650 }
-.changes { margin:14px 0 }
-.changes div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:12px 0; border-bottom:1px solid #504962 }
-.changes b { color:#a0f7d6; font-family:var(--mono) }
-#again { width:auto; font-size:.9rem; padding:6px 14px }
-.play-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
-.play-grid a { display:grid; grid-template-columns:52px 1fr; align-items:center; gap:12px; border:1px solid var(--rule); padding:20px; border-radius:16px; background:white; text-decoration:none }
-.play-grid strong,.play-grid span { grid-column:1/-1; line-height:1.45 }
-.play-grid small { font-weight:650; color:var(--muted) }
-.play-grid span { align-self:end; font-size:.93rem; color:#903421; font-weight:650 }
-.play-grid a:hover { border-color:#903421 }
-@media(max-width:760px){.challenge,.play-grid{grid-template-columns:1fr}.play-grid a{gap:5px 14px;padding:15px}.play-grid img{grid-row:1/4}.play-grid strong,.play-grid span{grid-column:2}.patch{font-size:13px}}
+.session { margin: 3rem 0; scroll-margin-top: 24px; word-break:keep-all; overflow-wrap:anywhere }
+.session :is(h1,h2) { font-size:clamp(1.55rem,3vw,2.1rem); letter-spacing:-.035em; line-height:1.3; margin:0 }
+.session > p { color:var(--muted); max-width:76ch; margin:.75rem 0 1.5rem; font-size:1rem }
+.session nav,.dialogue,.commands { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+.session nav { gap:.5rem; margin-bottom:1rem }
+.session nav a { display:flex; align-items:center; gap:.75rem; padding:14px; text-decoration:none; border:1px solid var(--rule); border-radius:10px; color:var(--muted); font-size:.82rem; line-height:1.45 }
+.session nav img { border-radius:50% }
+.session nav strong { display:block; color:var(--ink); font-size:1rem }
+.session nav a:is([aria-current=true],:hover) { border-color:#983922; color:#872d18; background:#ffefde }
+.session article { background:white; border:1px solid var(--rule); border-radius:14px; overflow:hidden }
+.dialogue { grid-template-columns: 38% 62% }
+.dialogue > div { padding:clamp(20px,3vw,32px); min-width:0 }
+.request { background:#faf4e9 }
+.dialogue b { color:#853821; font-size:.91rem }
+.dialogue p { margin:.6rem 0 1rem }
+.request p { font-size:1.18rem; font-weight:550; line-height:1.55 }
+.request button { background:white; border:1px solid #b99980; padding:9px 14px; font:600 .91rem/1.55 var(--sans); color:var(--ink); border-radius:7px; cursor:pointer }
+.request button:hover { background:#fff8ef }
+.session pre { background:#202b35; color:#f7f5eb; padding:16px; font: .86rem/1.7 var(--mono); white-space:pre-wrap; word-break:break-word; border-radius:8px; margin:.8rem 0 }
+.session summary { cursor:pointer; font-weight:600; color:#91361f; padding:.5rem 0; font-size:1rem }
+.session summary:hover { text-decoration:underline }
+.session .use,.references { padding:12px clamp(20px,3vw,32px); border-top:1px solid var(--rule) }
+.session .use summary { font-size:1.07rem }
+.references { display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; font-size:.92rem }
+.commands { grid-template-columns:1fr 1fr; gap:1rem }
+.commands > div { min-width:0 }
+@media(max-width:840px){
+  .session nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .dialogue,.commands { grid-template-columns:minmax(0,1fr) }
+  .session nav a { padding:10px; gap:.45rem }
+  .session nav strong { font-size:.91rem }
+}
+@media(max-width:480px){
+  .session nav img { display:none }
+  .session pre { font-size:.76rem; padding:12px }
+  .request p { font-size:1.05rem }
+}

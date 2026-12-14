@@ -1,0 +1,68 @@
+arche:
+  ko:
+    task: SQL 변경 검토
+    ask: arche로 orders.sql의 amount 계산을 바꾼 영향을 추적해 줘. 어떤 보고서를 다시 확인해야 해?
+    answer: 할인액을 빼면 호주 매출과 Ada의 구매액이 둘 다 120달러에서 100달러로 줄어요. 두 보고서가 같은 주문 금액을 씁니다.
+    next: 할인 전 금액을 유지해야 하는 보고서는 없어?
+    reply: 코드만으로는 매출 기준을 알 수 없어요. 지역별 매출이 할인 전 기준이라면 원래 amount를 유지하고, 고객별 구매액에만 할인 후 금액을 쓰도록 나눠야 합니다.
+  en:
+    task: Review a SQL change
+    ask: Use arche to trace the change to amount in orders.sql. Which reports should I review?
+    answer: Australian sales and Ada’s spending both drop from $120 to $100 after the discount. Both reports read the same order amount.
+    next: Should either report keep the original price?
+    reply: The code cannot establish the reporting policy. If regional sales are gross, keep amount for that report and calculate net spend separately.
+  evidence: |
+    orders.sql   price → price - discount
+    amount → revenue.total  → dashboard.sales
+    amount → customer.spend → reporting.value
+fons:
+  ko:
+    task: 매출 차이 분석
+    ask: fons로 주문 데이터를 읽어서 매출이 왜 17달러 더 잡혔는지 찾아줘. 원본은 건드리지 마.
+    answer: 주문 2번이 두 번 들어갔어요. 두 행의 고객은 Bob이고 금액은 각각 17달러입니다. 한 행을 빼면 합계는 159.49달러예요.
+    next: 주문 번호만 보고 한 줄을 지워도 돼?
+    reply: 먼저 한 행이 주문인지 상품인지 확인하세요. 상품별 데이터라면 같은 주문 번호가 여러 번 나올 수 있어요. 이 예제는 주문 한 건이 한 행입니다.
+  en:
+    task: Explain a sales gap
+    ask: Use fons to find the extra $17 in sales. Keep the source data read-only.
+    answer: Order 2 appears twice for Bob at $17 each. Counting it once brings sales to $159.49.
+    next: Can I just remove rows with the same order ID?
+    reply: Check what a row represents first. Line items can share an order ID. In this example each row represents a whole order.
+  evidence: |
+    SELECT id, COUNT(*), SUM(amount)
+    FROM sales GROUP BY id HAVING COUNT(*) > 1;
+    2   |   2   |   34.00
+    $176.49 − $17.00 = $159.49
+de-arsenal:
+  ko:
+    task: 집계 작업 복구
+    ask: de-arsenal로 매출 집계가 멈춘 이유를 찾아줘. 원본을 유지하고 다시 실행해도 합계가 같은지 확인해 줘.
+    answer: 주문 2번이 중복돼 ID 검사에서 멈췄어요. 주문 한 건이 한 행인 이 샘플에서는 변환 단계에서 중복을 제거했습니다. 두 번 실행해도 결과는 3건, 159.49달러예요.
+    next: 운영 데이터를 교체하기 전에 뭘 비교할까?
+    reply: 원본 4행이 그대로인지, 결과에서 주문 2번만 한 줄 줄었는지 확인하세요. 같은 ID에 금액이 다르면 교체를 보류하고 원본부터 대조하세요.
+  en:
+    task: Recover a failed job
+    ask: Use de-arsenal to investigate the failed sales job. Keep the source intact and check the total across two runs.
+    answer: Order 2 failed the uniqueness check. This sample has one row per order, so the transform removes the duplicate. Both runs produce three orders totaling $159.49.
+    next: What should I compare before replacing production data?
+    reply: Verify all four source rows remain and only the extra copy of order 2 disappeared from the output. If amounts disagree, pause and reconcile the source.
+  evidence: |
+    input/sample.csv     4   $176.49
+    data/clean   run 1   3   $159.49
+    data/clean   run 2   3   $159.49
+guardmeerkat:
+  ko:
+    task: 출시 전 코드 점검
+    ask: guardmeerkat으로 주문 앱을 출시 전에 점검해 줘. 먼저 고칠 코드와 확인 방법을 알려줘. 파일은 수정하지 마.
+    answer: 주문 처리 로그에 고객 이메일이 그대로 남아요. 운영 환경의 오류 화면에도 내부 경로가 보입니다. 두 곳 모두 수정한 뒤 테스트 계정으로 다시 확인하세요.
+    next: 이메일을 지운 뒤 어떻게 확인하지?
+    reply: 테스트 주문을 성공시킨 뒤 실패한 경우도 재현하세요. 두 로그에 이메일이 남지 않고 오류 화면에 내부 경로가 사라졌는지 확인하세요. 이전 로그의 보관 범위도 따로 검토해야 합니다.
+  en:
+    task: Check a release
+    ask: Use guardmeerkat to review this order app before release. Show me what to fix first and how to verify it. Leave files unchanged.
+    answer: The order log includes customer email addresses. Production error pages also expose internal paths. Check both with a test account after fixing them.
+    next: How do I verify the logging change?
+    reply: Test a successful and a failed order. Check both logs for email addresses and the error page for internal paths. Review retention of earlier logs separately.
+  evidence: |
+    orders.ts    logger.info(order.email)
+    config.py    DEBUG = True

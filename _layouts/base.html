@@ -31,7 +31,7 @@ Pretendard (SIL OFL 1.1) is split by unicode-range, so a page downloads only the
 <link rel="stylesheet" href="{{ pretendard }}" media="print" onload="this.media='all'" crossorigin>
 <link rel="stylesheet" href="{{ fonts }}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{{ pretendard }}"><link rel="stylesheet" href="{{ fonts }}"></noscript>
-<link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}?v={{ site.github.build_revision }}">
 {%- feed_meta %}
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/rss.xml' | absolute_url }}">
 {%- include structured-data.html %}

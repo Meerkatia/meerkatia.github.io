@@ -1,28 +1,4 @@
-<!doctype html>
-{% assign ko = false %}{% assign root = '/' %}{% if page.lang == 'ko' %}{% assign ko = true %}{% assign root = '/ko/' %}{% endif %}
-<html lang="{{ page.lang }}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="msvalidate.01" content="6E4853E1F72794A9DA48A08B3C0291DE" />
-{% seo %}
-<link rel="alternate" hreflang="en" href="{{ site.url }}/play/{{ page.lab }}/">
-<link rel="alternate" hreflang="ko" href="{{ site.url }}/ko/play/{{ page.lab }}/">
-<link rel="icon" href="/assets/meerkatia/{{ page.lab }}.webp">
-<link rel="stylesheet" href="/assets/lab.css">
-<script src="/assets/lab.js" defer></script>
-</head>
-<body class="{{ page.lab }}">
-<main>
-<nav><a href="{{ root }}#playground">← Meerkatia</a><a href="{{ page.alt }}">{% if ko %}English{% else %}한국어{% endif %}</a></nav>
-<header><img src="/assets/meerkatia/{{ page.lab }}.webp" width="110" height="110" alt=""><div>
-<b>{{ page.product }}　/　{% if ko %}브라우저 체험{% else %}Playground{% endif %}</b>
-<h1>{{ page.headline }}</h1><p>{{ page.description }}</p></div></header>
-<div class="stage">
-<section id="input"></section>
-<section id="output" aria-live="polite" aria-atomic="true"></section>
-</div>
-<noscript>JavaScript를 켜 주세요. Enable JavaScript to use this demo.</noscript>
-<footer><p>{% if ko %}브라우저 안에서만 동작하는 샘플입니다. 실제 앱이나 데이터베이스에는 연결하지 않습니다.{% else %}Local browser simulation using sample data only. No live apps or databases are connected.{% endif %}</p>
-<a href="{{ root }}projects/{{ page.lab }}/">{% if ko %}사용 가이드{% else %}Guide{% endif %}</a><a href="{{ root }}#install">{{ page.product }} {% if ko %}설치 →{% else %}setup →{% endif %}</a></footer>
-</main></body></html>
+---
+layout: base
+---
+{% include session.html %}

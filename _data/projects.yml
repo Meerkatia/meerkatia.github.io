@@ -6,8 +6,8 @@ promise:
   en: "Check what AI changed in your code and data before you trust it."
   ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"
 intro:
-  en: "Four meerkats look after your code, data and releases. Pick a building to meet your guide."
-  ko: "코드와 데이터, 배포를 돌보는 네 마리의 미어캣. 건물을 눌러 담당 도구를 만나보세요."
+  en: "Install skills in Claude Code or Codex to trace SQL changes, query data, rerun pipelines and review release risks."
+  ko: "Claude Code나 Codex에 설치하는 스킬 네 가지입니다. SQL 변경 추적, 데이터 조회, 파이프라인 재실행, 출시 전 점검을 에이전트에 맡겨보세요."
 
 caption:
   en: "Database passwords stay with fons. The agent sends its queries to fons, which applies masking, row limits and the source policy before returning results."

@@ -36,7 +36,10 @@ jobs:
                       for lab in ('guardmeerkat', 'fons', 'de-arsenal'):
                           path = lang + 'play/' + lab + '/'
                           assert site+path in urls and '/'+path in home, path
-                          assert '/assets/lab.js' in read(path)
+                          sample = read(path)
+                          assert '/assets/lab.js?v=' in sample and 'id="chat-'+lab+'"' in sample
+                          assert 'data-session="'+lab+'"' in home
+                          assert lab+'@meerkatia' in sample
                   with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
                       print(f'Found {len(urls)} sitemap URLs. Checked, six lab pages, robots.txt and Bing verification.', file=summary)
                   break

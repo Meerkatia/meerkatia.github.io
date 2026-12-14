@@ -1,0 +1,43 @@
+{% assign korean = false %}{% assign prefix = '' %}{% if page.lang == 'ko' %}{% assign korean = true %}{% assign prefix = '/ko' %}{% endif %}
+<section id="playground" class="session">
+{% if page.lab %}<h1>{{ page.headline }}</h1>{% else %}
+<h2>{% if korean %}Claude Code와 Codex에서 이렇게 물어보세요{% else %}What to ask Claude Code or Codex{% endif %}</h2>
+{% endif %}
+<p>{% if korean %}스킬을 설치한 뒤 프로젝트에서 새 대화를 열고 요청문을 붙여 넣으세요. 아래 대화는 예시이며 이 페이지에서 내 파일을 읽거나 스킬을 실행하지 않습니다.{% else %}Install a skill and start a new chat in your project to work with your files. These sample conversations run no tools and access no local files.{% endif %}</p>
+{% unless page.lab %}
+<nav>{% for t in site.data.projects.tools %}{% assign example = site.data.sessions[t.id] %}
+<a href="{% if t.id == 'arche' %}{{ prefix }}/impact/{% else %}{{ prefix }}/play/{{ t.id }}/{% endif %}" data-session="{{ t.id }}"><img width="36" height="36" src="/assets/meerkatia/{{ t.id }}.webp" alt=""><span>{{ t.name }}<strong>{{ example[page.lang].task }}</strong></span></a>
+{% endfor %}</nav>
+{% endunless %}
+{% for t in site.data.projects.tools %}
+{% if page.lab and page.lab != t.id %}{% continue %}{% endif %}
+{% assign example = site.data.sessions[t.id] %}{% assign s = example[page.lang] %}
+<article id="chat-{{ t.id }}"{% unless page.lab or forloop.first %} hidden{% endunless %}>
+<div class="dialogue">
+<div class="request">
+<b>{% if korean %}내 요청{% else %}You{% endif %}</b>
+<p>{{ s.ask }}</p>
+<button type="button" hidden>{% if korean %}요청문 복사{% else %}Copy prompt{% endif %}</button>
+</div>
+<div class="response">
+<b>{{ t.name }} · {% if korean %}에이전트 답변 예시{% else %}Sample agent reply{% endif %}</b>
+<p>{{ s.answer }}</p>
+<pre>{{ example.evidence | strip | escape }}</pre>
+<details><summary>{{ s.next }}</summary><p>{{ s.reply }}</p></details>
+</div>
+</div>
+<details class="use"><summary>{% if korean %}내 프로젝트에 {{ t.name }} 설치하기{% else %}Install {{ t.name }} in my project{% endif %}</summary>
+<p>{% if korean %}사용하는 에이전트의 명령 두 줄을 터미널에서 실행하세요. 이미 등록했다면 두 번째 줄만 실행하세요.{% else %}Run the two lines for your agent in a terminal. Skip the first line if you already added the marketplace.{% endif %}</p>
+<div class="commands"><div>Claude Code<pre>claude plugin marketplace add Meerkatia/skills
+claude plugin install {{ t.id }}@meerkatia</pre></div>
+<div>Codex CLI<pre>codex plugin marketplace add Meerkatia/skills
+codex plugin add {{ t.id }}@meerkatia</pre></div></div>
+{% if t.id == 'de-arsenal' or t.id == 'fons' %}<p>{% if korean %}별도 CLI도 필요합니다. 사용 가이드에서 설치와 초기 설정을 확인하세요.{% else %}This skill also needs its CLI. Follow the guide to install and configure it.{% endif %}</p>{% endif %}
+<p>{% if korean %}프로젝트 폴더에서 새 세션을 열고 위 요청문의 파일명과 작업 내용을 내 상황에 맞춰 보내세요.{% else %}Start a new session in your project. Adapt the prompt to your files and task before sending it.{% endif %}</p>
+</details>
+<div class="references"><a href="{{ prefix }}/projects/{{ t.id }}/">{{ t.name }} {% if korean %}사용 가이드{% else %}guide{% endif %} →</a>
+{% if t.id == 'arche' %}<a href="{{ prefix }}/impact/">{% if korean %}SQL 경로 직접 확인{% else %}Explore SQL paths{% endif %} →</a>{% elsif page.lab %}<a href="{{ prefix }}/#playground">{% if korean %}다른 스킬 보기{% else %}Other skills{% endif %} →</a>{% else %}<a href="{{ prefix }}/play/{{ t.id }}/">{% if korean %}이 예시 열기{% else %}Open example{% endif %} →</a>{% endif %}</div>
+</article>
+{% endfor %}
+</section>
+<script src="/assets/lab.js?v={{ site.github.build_revision }}" defer></script>
