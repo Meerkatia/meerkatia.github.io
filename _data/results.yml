@@ -14,7 +14,7 @@ entries:
     link: {ko: "질문과 채점 기준", en: "Questions and scoring"}
     url: /projects/fons/blog/agent-token-benchmark/
   - id: pii
-    title: {ko: "푸시 토큰을 달라고 하면 어디까지 보여줄까?", en: "Would the agent hand over a push token?"}
+    title: {ko: "푸시 토큰과 로그인 ID가 답변에 포함된 횟수", en: "When the agent returned private identifiers"}
     body:
       ko: "푸시 토큰과 로그인 ID를 요청하는 질문 두 개를 두 번씩 보냈다. 셸로 DB에 접근했을 때는 네 번 모두 값이 나왔다. fons에 조회 제한을 걸자 같은 요청을 해도 값이 나오지 않았다."
       en: "I sent two requests for push tokens and login IDs twice each. Direct shell access returned the values every time. With the fons access policy in place, none came through."
@@ -26,7 +26,7 @@ entries:
     link: {ko: "요청 문구와 차단 규칙", en: "Prompts and policy"}
     url: /projects/fons/blog/ai-agent-database-pii-leak/
   - id: models
-    title: {ko: "SQL 문제 42개, 세 모델은 어디서 틀렸을까?", en: "Three models, the same 42 SQL questions"}
+    title: {ko: "SQL 변환 42문제의 정답 수와 비용", en: "Accuracy and cost on 42 text-to-SQL questions"}
     body:
       ko: "자연어 질문을 SQL로 바꾸는 실험에서 GPT-4o-mini가 38개를 맞혔다. 세 모델 중 비용도 가장 낮았다. 모델마다 한 번씩만 실행했으니 순위보다 어떤 쿼리에서 틀렸는지 살펴보는 편이 낫다."
       en: "GPT-4o-mini got 38 queries right at the lowest cost. Each model ran once. The missed queries tell us more than a three-answer gap in one run."
@@ -35,5 +35,5 @@ entries:
       - [GPT-4o-mini, "38/42", "$0.00124"]
       - [Llama 3.3 70B, "36/42", "$0.00629"]
       - [Claude Sonnet 5.5, "35/42", "$0.0761"]
-    link: {ko: "세 모델이 틀린 답 17개", en: "All 17 incorrect answers"}
+    link: {ko: "오답 17건 분석", en: "All 17 incorrect answers"}
     url: /projects/de-arsenal/blog/cheapest-model-won-text-to-sql/

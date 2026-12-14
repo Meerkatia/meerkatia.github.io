@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons
 alt: /projects/fons/blog/ai-agent-database-pii-leak/
-title: "AI 에이전트에 DB를 열어 줬더니 개인 정보가 4번 중 4번 나왔습니다"
+title: "푸시 토큰과 로그인 ID를 요청한 네 번의 DB 접근 실험"
 date: 2026-12-11 22:00:00 +0900
 lang: ko
 permalink: /ko/projects/fons/blog/ai-agent-database-pii-leak/

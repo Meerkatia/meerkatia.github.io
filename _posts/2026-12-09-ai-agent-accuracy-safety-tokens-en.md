@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons, arche, DE Arsenal
 alt: /ko/projects/fons/blog/ai-agent-accuracy-safety-tokens/
-title: "An AI data agent over MCP, part 2: accuracy, safety, SQL change review and tokens"
+title: "Why a database alone left an agent with 0 of 18 metric definitions correct"
 date: 2026-12-09 14:10:00 +0900
 lang: en
 permalink: /projects/fons/blog/ai-agent-accuracy-safety-tokens/

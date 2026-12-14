@@ -1,7 +1,7 @@
 {% assign korean = false %}{% assign prefix = '' %}{% if page.lang == 'ko' %}{% assign korean = true %}{% assign prefix = '/ko' %}{% endif %}
 <section id="playground" class="session">
 {% if page.lab %}<h1>{{ page.headline }}</h1>{% else %}
-<h2>{% if korean %}Claude Code와 Codex에서 이렇게 물어보세요{% else %}What to ask Claude Code or Codex{% endif %}</h2>
+<h2>{% if korean %}에이전트에게 보낼 요청문{% else %}Sample prompts for your project{% endif %}</h2>
 {% endif %}
 <p>{% if korean %}스킬을 설치한 뒤 프로젝트에서 새 대화를 열고 요청문을 붙여 넣으세요. 아래 대화는 예시이며 이 페이지에서 내 파일을 읽거나 스킬을 실행하지 않습니다.{% else %}Install a skill and start a new chat in your project to work with your files. These sample conversations run no tools and access no local files.{% endif %}</p>
 {% unless page.lab %}

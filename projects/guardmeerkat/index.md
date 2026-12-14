@@ -4,8 +4,8 @@ project: guardmeerkat
 image: /assets/launch/social/guardmeerkat.png
 lang: en
 alt: /ko/projects/guardmeerkat/
-title: "Guardmeerkat · App and skill security reviews"
-description: "Review app code or a downloaded skill and see verified risks with suggested fixes."
+title: "guardmeerkat · App and skill security reviews"
+description: "Review app code and agent skills for exposed secrets and access issues. The agent checks scanner findings against the code and suggests fixes. Confirm deployment settings separately when the repository lacks that information."
 ---
 
 ## First review

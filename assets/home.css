@@ -132,8 +132,6 @@ a:focus-visible { outline: 2px solid var(--fons); outline-offset: 3px; border-ra
 .tool-name h3 a:hover { text-decoration: underline; }
 .tool-name h3 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
 .tool-name p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.95rem; }
-.tool-name .tool-motto, .doc-motto { font-style: italic; font-size: 0.9rem; color: var(--muted); }
-.doc-motto { margin: -0.4rem 0 0.8rem; }
 .tool-fons h3 { color: var(--fons); }
 .tool-de-arsenal h3 { color: var(--arsenal); }
 .tool-arche h3 { color: var(--arche); }
@@ -456,3 +454,10 @@ tr.dropped .stamp { display: none; }
   .session pre { font-size:.76rem; padding:12px }
   .request p { font-size:1.05rem }
 }
+
+/* Keep long article headlines and identifiers readable on narrow screens. */
+.doc .doc-head h1 { overflow-wrap:anywhere; line-height:1.22 }
+.doc .doc-head:has(time) h1 { font-size:clamp(1.85rem,4vw,2.8rem) }
+.read-next { max-width:42rem; margin:2rem 0; padding-top:1rem; border-top:1px solid var(--rule); color:var(--muted) }
+.read-next a { color:var(--ink) }
+.posts li a, .read-next, .doc-dek { overflow-wrap:anywhere; word-break:keep-all }

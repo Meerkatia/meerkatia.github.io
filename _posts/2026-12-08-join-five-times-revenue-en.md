@@ -3,7 +3,7 @@ layout: post
 project: de-arsenal
 project_name: DE Arsenal, Libra
 alt: /ko/projects/de-arsenal/blog/join-five-times-revenue/
-title: "The JOIN that made revenue five times bigger and still passed CI"
+title: "The JOIN that multiplied revenue by five and passed CI"
 date: 2026-12-08 01:00:00 +0900
 lang: en
 permalink: /projects/de-arsenal/blog/join-five-times-revenue/

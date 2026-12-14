@@ -1,16 +1,15 @@
 ---
-layout: "post"
+layout: post
+series: field
 lang: "ko"
 project: "fons"
 project_name: "fons"
-title: "모델 비용은 1.75달러 줄었다. 검토 시간이 2분 늘었다면?"
+title: "모델 비용 1.75달러는 검토 시간으로 몇 분일까?"
 permalink: "/ko/projects/fons/blog/cost-per-answer/"
 alt: "/projects/fons/blog/cost-per-answer/"
 date: "2026-12-14 10:00:00 +0900"
-description: "스킬 네 개를 다 설치하면 개발비가 얼마나 줄까요? 이 질문에 답하려다 전에 쓴 실험에서 가장 큰 숫자였던 72%를 다시 계산했습니다."
+description: "24회 질의에서 아낀 모델 비용을 검토자의 시간당 비용과 비교했습니다. 시간당 60달러라면 손익분기점은 105초입니다."
 ---
-
-스킬 네 개를 다 설치하면 개발비가 얼마나 줄까요? 이 질문에 답하려다 전에 쓴 실험에서 가장 큰 숫자였던 72%를 다시 계산했습니다.
 
 [이전 Claude Code 실험](/ko/projects/fons/blog/agent-token-benchmark/)에서 앱 규칙을 알아야 풀 수 있는 질문 여덟 개를 세 번씩 물었습니다. 각 조건의 24회 합계를 정답 수로 나눴습니다.
 
@@ -44,14 +43,3 @@ description: "스킬 네 개를 다 설치하면 개발비가 얼마나 줄까�
 지금 가진 수치는 두 스킬을 쓴 질의 실험입니다. 네 스킬 전체의 개발비 절감률은 아직 모릅니다. 팀에서 먼저 확인할 값은 모델 할인율보다 리뷰어가 같은 일을 두 번 하게 됐는지입니다.
 
 [세션을 나눴을 때 달라진 토큰 사용량](/ko/projects/fons/blog/token-savings-benchmark-trap/)
-
----
-
-**실험 노트 여섯 편**
-
-1. [Claude Code가 SQL 한 줄을 리뷰한다면, 어디까지 찾아야 할까?](/ko/projects/arche/blog/sql-review-key/)
-2. [같은 이메일인데 컬럼 이름을 바꾸자 그대로 보였다](/ko/projects/fons/blog/email-column/)
-3. [매출 집계를 두 번 돌리면 매출도 두 배가 될까?](/ko/projects/de-arsenal/blog/second-run/)
-4. [출시 보류 62건이 32건으로 줄었다. 앱은 그대로였다](/ko/projects/guardmeerkat/blog/release-verdicts/)
-5. [Claude Code와 Codex에 같은 스킬을 설치했을까?](/ko/projects/arche/blog/same-skill/)
-6. 모델 비용은 1.75달러 줄었다. 검토 시간이 2분 늘었다면?

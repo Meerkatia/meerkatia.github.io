@@ -3,7 +3,7 @@ layout: post
 project: de-arsenal
 project_name: DE Arsenal, Libra
 alt: /projects/de-arsenal/blog/libra-check-sql-change/
-title: "Libra: SQL을 바꾸면 결과가 어떻게 달라지는지 머지 전에 확인하기"
+title: "반품 필터를 지워도 고객 수는 9,978명 그대로였다"
 date: 2026-12-10 14:30:00 +0900
 lang: ko
 permalink: /ko/projects/de-arsenal/blog/libra-check-sql-change/

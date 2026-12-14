@@ -3,9 +3,9 @@ layout: project
 project: arche
 lang: ko
 alt: /projects/arche/
-title: "arche: PR이 영향을 주는 SQL 컬럼과 파일을 머지 전에 확인"
+title: "arche · SQL 변경 영향 분석"
 image: /assets/launch/social/arche.png
-description: "arche는 PR마다 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남겨, 머지 전에 무엇을 확인할지 알려 줍니다."
+description: "SQL을 바꿨을 때 함께 검토할 컬럼과 파일을 찾습니다. GitHub Action은 PR 댓글에 직접 확인한 연결과 추정한 연결을 구분해 표시합니다. 로컬 스킬로 분석하면 각 연결의 근거가 되는 코드 줄을 볼 수 있습니다."
 ---
 
 <figure class="gif">

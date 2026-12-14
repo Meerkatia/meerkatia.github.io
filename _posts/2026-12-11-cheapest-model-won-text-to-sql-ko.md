@@ -3,7 +3,7 @@ layout: post
 project: de-arsenal
 project_name: DE Arsenal, Augur
 alt: /projects/de-arsenal/blog/cheapest-model-won-text-to-sql/
-title: "61배 비싼 모델이 더 많이 틀렸습니다. 오답 17개를 열어 봤습니다"
+title: "SQL 변환 42문제에서 세 모델이 낸 오답 17건"
 date: 2026-12-11 23:30:00 +0900
 lang: ko
 permalink: /ko/projects/de-arsenal/blog/cheapest-model-won-text-to-sql/

@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons, arche
 alt: /projects/fons/blog/token-savings-benchmark-trap/
-title: "토큰 66% 절감, 같은 도구가 24% 더 쓰기도 했습니다"
+title: "세션을 나눴더니 fons의 토큰 절감률이 달라졌다"
 date: 2026-12-11 22:10:00 +0900
 lang: ko
 permalink: /ko/projects/fons/blog/token-savings-benchmark-trap/

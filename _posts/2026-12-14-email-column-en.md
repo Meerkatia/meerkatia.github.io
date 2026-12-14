@@ -1,16 +1,17 @@
 ---
-layout: "post"
+layout: post
+series: field
 lang: "en"
 project: "fons"
 project_name: "fons"
-title: "Same email, different column name, different result"
+title: "fons masked email but exposed the same address in contact_ref"
 permalink: "/projects/fons/blog/email-column/"
 alt: "/ko/projects/fons/blog/email-column/"
 date: "2026-12-14 10:04:00 +0900"
-description: "I gave fons 0.6.0 two CSVs with the same two synthetic addresses. Only the header changed. I counted literal addresses returned by the CLI."
+description: "I changed one CSV header and counted the addresses returned by fons 0.6.0 before and after adding a source policy."
 ---
 
-I gave fons 0.6.0 two CSVs with the same two synthetic addresses. Only the header changed. I counted literal addresses returned by the CLI.
+Both CSVs contained the same two synthetic addresses. I counted how many remained visible in each query.
 
 | Header | Default | Explicit mask |
 |---|---:|---:|
@@ -31,14 +32,3 @@ policy:
 Both addresses disappeared. IDs and row counts remained visible, which matters if membership itself is sensitive. When an export changes headers, compare the new names with the policy and test a synthetic record before granting access.
 
 The [earlier agent test](/projects/fons/blog/ai-agent-database-pii-leak/) examined answers. This one measures CLI output with no model involved. Two fixtures cannot estimate a population leak rate. [Code and output](https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo/field)
-
----
-
-**Six field notes**
-
-1. [What should Claude Code catch in a one-line SQL review?](/projects/arche/blog/sql-review-key/)
-2. Same email, different column name, different result
-3. [Does running the sales pipeline twice double revenue?](/projects/de-arsenal/blog/second-run/)
-4. [Release holds fell from 62 to 32 on the same 400 repositories](/projects/guardmeerkat/blog/release-verdicts/)
-5. [Do Claude Code and Codex get the same skill?](/projects/arche/blog/same-skill/)
-6. [We saved $1.75 in model costs. What if review took two extra minutes?](/projects/fons/blog/cost-per-answer/)

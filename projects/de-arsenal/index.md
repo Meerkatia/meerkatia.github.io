@@ -3,9 +3,9 @@ layout: project
 project: de-arsenal
 lang: en
 alt: /ko/projects/de-arsenal/
-title: "DE Arsenal: resumable data pipelines and SQL result diffs"
+title: "de arsenal · Data pipelines and SQL comparisons"
 image: /assets/launch/social/de-arsenal.png
-description: "DE Arsenal runs data pipelines that resume after a crash and shows what a change would publish, including results of SQL an AI changed."
+description: "Compare a new batch with the current data before publishing. Load files, API responses and database rows into Parquet. DuckDB runs the transforms. Libra compares the rows and values returned by two SQL queries."
 ---
 
 <figure class="gif">

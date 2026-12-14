@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons, arche, DE Arsenal
 alt: /ko/projects/fons/blog/agent-token-benchmark/
-title: "An AI data agent over MCP, part 1: the harness and a test on real data"
+title: "Eight questions about an app database, three runs each in Claude Code"
 date: 2026-12-09 14:00:00 +0900
 lang: en
 permalink: /projects/fons/blog/agent-token-benchmark/

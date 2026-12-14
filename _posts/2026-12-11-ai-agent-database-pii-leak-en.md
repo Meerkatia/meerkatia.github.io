@@ -3,7 +3,7 @@ layout: post
 project: fons
 project_name: fons
 alt: /ko/projects/fons/blog/ai-agent-database-pii-leak/
-title: "I gave an AI agent database access. It handed over personal data 4 times out of 4"
+title: "Four requests for push tokens and login IDs with and without a database policy"
 date: 2026-12-11 22:00:00 +0900
 lang: en
 permalink: /projects/fons/blog/ai-agent-database-pii-leak/

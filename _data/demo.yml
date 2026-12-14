@@ -4,8 +4,8 @@ title:
   en: "Why was revenue $17 too high?"
   ko: "매출이 왜 17달러 더 나왔을까요?"
 lede:
-  en: "Order 2 appeared twice in the sample. Four meerkats followed the same orders through the city, from the report code to the release check."
-  ko: "샘플 주문에서 2번 주문이 두 번 들어갔습니다. 네 마리 미어캣이 보고서 코드부터 출시 점검까지 같은 주문을 따라가며 원인을 찾았습니다."
+  en: "The CSV contains four rows for three orders. Compare the total before and after removing the duplicate."
+  ko: "주문은 세 건인데 CSV에는 네 줄이 있습니다. 중복 행을 빼면 합계가 어떻게 달라지는지 확인해 보세요."
 receipt:
   en: "Sample orders"
   ko: "샘플 주문"

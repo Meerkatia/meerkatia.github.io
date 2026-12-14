@@ -5,7 +5,7 @@ layout: base
 {%- assign d = site.data.projects -%}
 {%- if lang == "ko" %}{% assign pre = "/ko" %}{% else %}{% assign pre = "" %}{% endif -%}
 <section class="hero">
-    <div class="kicker">Meerkatia · {% if lang == "ko" %}오픈 소스 도구{% else %}Open source tools{% endif %}</div>
+    <div class="kicker">{% if lang == "ko" %}코드 · 데이터 · 보안{% else %}Code · data · security{% endif %}</div>
     <h1>{{ d.line[lang] }}</h1>
     <p class="promise">{{ d.promise[lang] }}</p>
     <p>{{ d.intro[lang] }}</p>
@@ -29,7 +29,7 @@ layout: base
   {% include session.html %}
   {%- assign demo = site.data.demo %}
   <section id="demo" class="case" aria-labelledby="demo-title">
-    <p class="case-tag">{% if lang == "ko" %}데모 01 · 샘플 데이터{% else %}Demo 01 · sample data{% endif %}</p>
+    <p class="case-tag">{% if lang == "ko" %}주문 데이터 예제{% else %}Sample orders{% endif %}</p>
     <h2 id="demo-title">{{ demo.title[lang] }}</h2>
     <p class="case-lede">{{ demo.lede[lang] }}</p>
     <div class="case-board">
@@ -82,7 +82,7 @@ layout: base
 
   <section class="gate" id="install" aria-labelledby="install-title">
     <div class="gate-head">
-      <h2 id="install-title">{% if lang == "ko" %}한 번 등록하고 필요한 도구만 설치하세요{% else %}Add one marketplace, choose your tools{% endif %}</h2>
+      <h2 id="install-title">{% if lang == "ko" %}스킬 설치 방법{% else %}Install a skill{% endif %}</h2>
       <div id="agent-tabs" hidden role="tablist" aria-label="{% if lang == 'ko' %}에이전트{% else %}Agent{% endif %}">
         <button role="tab" id="tab-claude" aria-controls="setup-claude"><img src="/assets/agents/claude-color.svg" width="22" height="22" alt="">Claude Code</button>
         <button role="tab" id="tab-codex" aria-controls="setup-codex"><img src="/assets/agents/codex-color.svg" width="22" height="22" alt="">Codex CLI</button>
@@ -111,7 +111,7 @@ layout: base
             {% else %}
             <p>{% if lang == 'ko' %}Guardmeerkat은 세션 시작과 설치 후 변경된 스킬을 검사하는 훅을 포함합니다.{% else %}Guardmeerkat includes hooks that check changed skills at session start and after installs.{% endif %}</p>
             {% endif %}
-            <p>{% if lang == 'ko' %}fons와 DE Arsenal은 별도 CLI가 필요합니다. <a href="#fons">도구별 사용법</a>을 확인하세요.{% else %}fons and DE Arsenal also need their CLIs. See the <a href="#fons">tool guides</a>.{% endif %}</p>
+            <p>{% if lang == 'ko' %}fons와 DE Arsenal은 별도 CLI가 필요합니다. <a href="#fons">도구별 첫 실행</a>을 확인하세요.{% else %}fons and DE Arsenal also need their CLIs. See the <a href="#fons">tool guides</a>.{% endif %}</p>
           </li>
         </ol>
         {% if agent == 'claude' %}
@@ -129,14 +129,13 @@ claude plugin install arche@meerkatia</code></div>
   </section>
 
   <section class="tools" aria-labelledby="tools-h">
-    <h2 id="tools-h">{% if lang == "ko" %}도구별 사용법{% else %}Getting started{% endif %}</h2>
+    <h2 id="tools-h">{% if lang == "ko" %}도구별 첫 실행{% else %}First run by tool{% endif %}</h2>
     {%- for t in d.tools %}
     <article class="tool tool-{{ t.id }}" id="{{ t.id }}">
       <div class="tool-name">
         <img class="tool-icon" loading="lazy" src="{{ '/assets/meerkatia/' | append: t.id | append: '.webp' | relative_url }}" width="56" height="56" alt="">
         <h3><a href="{{ pre | append: '/projects/' | append: t.id | append: '/' | relative_url }}">{{ t.name }}</a></h3>
         <p>{{ t.place[lang] }} · {% if lang == 'ko' %}{{ t.job.ko }} {{ t.meerkat.ko }}{% else %}{{ t.meerkat.en }}, the {{ t.job.en | downcase }}{% endif %}</p>
-        <p class="tool-motto">{{ t.motto[lang] }}</p>
       </div>
       <div class="tool-body">
         <p class="tool-tagline">{{ t.tagline[lang] }}</p>
@@ -157,13 +156,13 @@ claude plugin install arche@meerkatia</code></div>
     <p class="map-hint" aria-hidden="true">{% if lang == "ko" %}그림을 옆으로 밀면 데이터 소스까지 볼 수 있습니다.{% else %}Swipe the diagram sideways to see the data sources.{% endif %}</p>
     <figcaption>{{ d.caption[lang] }}</figcaption>
   </figure>
-  <p><a href="{{ pre }}/projects/de-arsenal/blog/gift-orders/"><strong>{% if lang == "ko" %}실험 보고서 · 고객별 합계는 맞는데 주문 두 건의 주인이 바뀐 이유{% else %}Field test · Every customer total matched. Two orders still went to the wrong people.{% endif %} →</strong></a></p>
+  <p><a href="{{ pre }}/projects/de-arsenal/blog/gift-orders/"><strong>{% if lang == "ko" %}선물 주문 두 건의 구매자가 바뀌어도 고객별 합계는 같았다{% else %}Two gift orders changed buyers without changing customer totals{% endif %} →</strong></a></p>
 
   <section class="posts" id="posts" aria-labelledby="posts-h">
     <h2 id="posts-h">blog</h2>
     <ul>
       {%- for post in site.posts %}{% if post.lang == lang %}
-      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.project_name | downcase }}</span></li>
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.project | replace: "-", " " }}</span></li>
       {%- endif %}{% endfor %}
     </ul>
   </section>

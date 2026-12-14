@@ -1,16 +1,17 @@
 ---
-layout: "post"
+layout: post
+series: field
 lang: "en"
 project: "arche"
 project_name: "arche"
-title: "What should Claude Code catch in a one-line SQL review?"
+title: "Tracing a SQL discount through two reports with arche"
 permalink: "/projects/arche/blog/sql-review-key/"
 alt: "/ko/projects/arche/blog/sql-review-key/"
 date: "2026-12-14 10:05:00 +0900"
-description: "A $20 coupon takes a $120 order to $100. A reviewer says the arithmetic checks out. Would you merge?"
+description: "A scoring guide for SQL reviews based on four columns traced by arche."
 ---
 
-A $20 coupon takes a $120 order to $100. A reviewer says the arithmetic checks out. Would you merge?
+A $20 coupon brings a $120 order down to $100. Here is the change under review.
 
 ```diff
 - price AS amount
@@ -35,14 +36,3 @@ An answer naming only the reports misses both aggregation points. An answer nami
 Should both regional revenue and customer credit be net of discounts? If only one should change, editing a shared amount breaks the other metric. Score that judgment separately from tracing.
 
 These are static analysis results. Claude Code scores with and without arche remain unmeasured. [Protocol and scoring key](https://github.com/Meerkatia/meerkatia.github.io/tree/main/_demo/field) · [Explore the example](/impact/)
-
----
-
-**Six field notes**
-
-1. What should Claude Code catch in a one-line SQL review?
-2. [Same email, different column name, different result](/projects/fons/blog/email-column/)
-3. [Does running the sales pipeline twice double revenue?](/projects/de-arsenal/blog/second-run/)
-4. [Release holds fell from 62 to 32 on the same 400 repositories](/projects/guardmeerkat/blog/release-verdicts/)
-5. [Do Claude Code and Codex get the same skill?](/projects/arche/blog/same-skill/)
-6. [We saved $1.75 in model costs. What if review took two extra minutes?](/projects/fons/blog/cost-per-answer/)

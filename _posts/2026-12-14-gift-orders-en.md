@@ -6,7 +6,7 @@ lang: en
 date: 2026-12-14 09:00:00 +0900
 permalink: /projects/de-arsenal/blog/gift-orders/
 alt: /ko/projects/de-arsenal/blog/gift-orders/
-title: "Every customer total matched. Two orders still went to the wrong people."
+title: "Two gift orders changed buyers without changing customer totals"
 description: "A gift-order experiment with arche, fons and Libra shows how a customer-level SQL diff can miss a buyer swap."
 ---
 

@@ -1,16 +1,17 @@
 ---
-layout: "post"
+layout: post
+series: field
 lang: "en"
 project: "fons"
 project_name: "fons"
-title: "We saved $1.75 in model costs. What if review took two extra minutes?"
+title: "How much review time does $1.75 in model savings buy?"
 permalink: "/projects/fons/blog/cost-per-answer/"
 alt: "/ko/projects/fons/blog/cost-per-answer/"
 date: "2026-12-14 10:00:00 +0900"
-description: "We saved $1.75 in model costs. What if review took two extra minutes?"
+description: "At an assumed $60 per hour, 105 seconds of extra review would offset the model savings across 24 answers."
 ---
 
-How much do all four skills save? I went back to the 72% figure from our [Claude Code study](/projects/fons/blog/agent-token-benchmark/). Eight questions about application rules were each repeated three times.
+The [Claude Code study](/projects/fons/blog/agent-token-benchmark/) used eight questions repeated three times per setup.
 
 | Setup | Correct | Model spend | Per correct answer |
 |---|---:|---:|---:|
@@ -36,14 +37,3 @@ Two extra minutes across all 24 answers cost $2, leaving a net loss of 25 cents.
 Take one approved change from SQL review through release. Trace dependencies with arche, inspect sources with fons, compare results with de arsenal and review release risks with guardmeerkat. Record setup separately from repeat work. Include failed attempts, reviewer time and data processing charges under identical acceptance criteria.
 
 The measured task only used two skills. The four-skill development cost remains unknown. [How session boundaries change token counts](/projects/fons/blog/token-savings-benchmark-trap/)
-
----
-
-**Six field notes**
-
-1. [What should Claude Code catch in a one-line SQL review?](/projects/arche/blog/sql-review-key/)
-2. [Same email, different column name, different result](/projects/fons/blog/email-column/)
-3. [Does running the sales pipeline twice double revenue?](/projects/de-arsenal/blog/second-run/)
-4. [Release holds fell from 62 to 32 on the same 400 repositories](/projects/guardmeerkat/blog/release-verdicts/)
-5. [Do Claude Code and Codex get the same skill?](/projects/arche/blog/same-skill/)
-6. We saved $1.75 in model costs. What if review took two extra minutes?

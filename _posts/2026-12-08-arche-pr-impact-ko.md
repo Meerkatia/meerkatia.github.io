@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "stage.sql 한 줄, 다운스트림 컬럼 여덟 개"
+title: "stage.sql에서 금액 계산을 바꾸면 영향을 받는 컬럼 8개"
 date: 2026-12-08 02:00:00 +0900
 lang: ko
 project: arche

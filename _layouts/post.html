@@ -6,7 +6,7 @@ layout: base
 <article class="doc">
   <header class="doc-head">
     {%- if page.project %}
-    <p class="doc-project doc-project-{{ page.project }}"><a href="{{ pre | append: '/projects/' | append: page.project | append: '/' | relative_url }}">{{ page.project_name }}</a></p>
+    <p class="doc-project doc-project-{{ page.project }}"><a href="{{ pre | append: '/projects/' | append: page.project | append: '/' | relative_url }}">{{ page.project | replace: "-", " " }}</a></p>
     {%- endif %}
     <h1>{{ page.title | escape }}</h1>
     {%- if page.description %}<p class="doc-dek">{{ page.description | escape }}</p>{% endif %}
@@ -15,13 +15,23 @@ layout: base
   <div class="prose">
 {{ content }}
   </div>
+  {% if page.series == "field" %}
+  {% assign series = site.posts | where: "series", "field" | where: "lang", lang %}
+  {% for piece in series %}
+    {% if piece.url == page.url %}
+      {% assign next_index = forloop.index | modulo: series.size %}
+      {% assign following = series[next_index] %}
+      <p class="read-next">{% if lang == 'ko' %}다음 실험 노트{% else %}Next field note{% endif %} · <a href="{{ following.url | relative_url }}">{{ following.title | escape }}</a></p>
+    {% endif %}
+  {% endfor %}
+  {% endif %}
   {%- if page.project %}
   {%- assign t = site.data.projects.tools | where: "id", page.project | first %}
   {%- assign more = site.posts | where: "project", page.project | where: "lang", lang %}
   <section class="posts related">
     <h2>{% if lang == "ko" %}{{ t.name }}의 다른 글{% else %}More on {{ t.name }}{% endif %}</h2>
     <ul>
-      {%- for post in more %}{% unless post.url == page.url %}
+      {%- for post in more %}{% unless post.url == page.url or post.url == following.url %}
       <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span>{{ post.date | date: "%Y-%m-%d" }}</span></li>
       {%- endunless %}{% endfor %}
       <li><a href="{{ pre | append: '/projects/' | append: page.project | append: '/' | relative_url }}">{% if lang == "ko" %}{{ t.name }} 소개와 설치 방법{% else %}What {{ t.name }} is and how to install it{% endif %}</a></li>

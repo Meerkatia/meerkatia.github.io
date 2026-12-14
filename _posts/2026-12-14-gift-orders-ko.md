@@ -6,7 +6,7 @@ lang: ko
 date: 2026-12-14 09:00:00 +0900
 permalink: /ko/projects/de-arsenal/blog/gift-orders/
 alt: /projects/de-arsenal/blog/gift-orders/
-title: "매출도 고객별 합계도 맞았다. 그런데 주문 두 건의 주인이 바뀌었다"
+title: "선물 주문 두 건의 구매자가 바뀌어도 고객별 합계는 같았다"
 description: "선물 주문에서 구매자와 수령인을 바꿔 봤습니다. arche로 변경 경로를 추적하고 fons와 Libra로 주문별 차이를 확인했습니다."
 ---
 

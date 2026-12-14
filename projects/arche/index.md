@@ -3,9 +3,9 @@ layout: project
 project: arche
 lang: en
 alt: /ko/projects/arche/
-title: "arche: see which SQL columns a pull request affects"
+title: "arche · SQL change impact"
 image: /assets/launch/social/arche.png
-description: "arche comments on each pull request with the downstream SQL columns, tables and files the change can reach, so reviewers know what to check before merging."
+description: "Trace a SQL edit to the columns and files that depend on it. The GitHub Action comments on pull requests and distinguishes verified links from inferred ones. The local skill maps dependencies back to source lines."
 ---
 
 <figure class="gif">
