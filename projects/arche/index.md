@@ -54,6 +54,14 @@ arche also works as an Agent Skill. It scans a repository and writes an offline 
 
 Then open the repository and run `/arche:arche`. In Codex, install it with `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`. The [example reports](https://meerkatia.github.io/arche/) show the output for two sample repositories.
 
+## Maps of real repositories
+
+These maps were made with the arche skill on four public repositories: two dbt projects, a FastAPI and React app, and a Python library. Each opens in the browser; try a flow, the search box or a column path. The pictures are the map's own **Export › Share card**, a 1200×630 image for a post or a link preview.
+
+{% include arche-gallery.html %}
+
+All four, with their reports, pinned commits and licences, are in the [map gallery](https://meerkatia.github.io/arche/gallery/).
+
 ## With fons and DE Arsenal
 
 With `--fons`, arche matches the SQL tables in a repository to fons sources. Given two arche snapshots, Libra can point to the code change that most likely caused each data difference.

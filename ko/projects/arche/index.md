@@ -56,6 +56,14 @@ arche는 Agent Skill로도 쓸 수 있습니다. 저장소를 분석해 핵심 �
 
 설치한 뒤 저장소를 열고 `/arche:arche`를 실행하세요. Codex에서는 `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`로 설치합니다. 샘플 저장소 두 곳의 결과는 [예시 리포트](https://meerkatia.github.io/arche/)에서 볼 수 있습니다.
 
+## 실제 저장소 지도
+
+공개 저장소 네 곳(dbt 프로젝트 둘, FastAPI·React 앱, Python 라이브러리)을 arche 스킬로 그린 지도입니다. 브라우저에서 바로 열리고, 흐름·검색·컬럼 경로를 눌러 볼 수 있습니다. 그림은 지도의 **내보내기 › 공유 카드**로 만든 1200×630 이미지로, 게시물이나 링크 미리보기에 그대로 쓸 수 있습니다.
+
+{% include arche-gallery.html %}
+
+리포트, 고정한 커밋, 라이선스까지 [지도 갤러리](https://meerkatia.github.io/arche/gallery/)에 모아 두었습니다.
+
 ## fons, DE Arsenal과 함께 쓰기
 
 `--fons` 옵션을 주면 arche가 저장소의 SQL 테이블을 fons 소스와 연결합니다. Libra는 arche 스냅샷 두 개를 비교해, 데이터 차이마다 원인일 가능성이 높은 코드 변경을 알려 줍니다.
