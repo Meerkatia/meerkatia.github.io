@@ -15,6 +15,14 @@ description: "Trace a SQL edit to the columns and files that depend on it. The G
 
 arche compares the base and head commits of a pull request without running them, and posts a comment listing the downstream SQL columns, tables and files the change can reach. Each downstream column is marked as verified or inferred, so the reviewer can start with the inferred ones.
 
+## With fons: answers in your company's definitions
+
+<figure>
+  <img src="/assets/arche/same-question-en.png" alt="Same question asked three times: Claude with fons only answered 581, 2,592 and 4,260 active customers; with fons + arche it answered 1,834 each time." loading="lazy">
+</figure>
+
+[fons](/projects/fons/) lets an AI agent query your data read-only, but it cannot know what your company means by "active customer". That lives in the SQL code. arche reads it and writes `fons-context.json`, and `fons mcp --context` hands it to the agent when the session starts. Asked six such questions three times each, Claude Code (Sonnet 5.5) with fons alone got 0/18 right and with fons + arche 18/18, using about half the input tokens of a shell agent that read the code itself. With 200 SQL models on TPC-H data it was 3/18 against 18/18, at half the shell agent's cost. The [demo, recording and limits](https://github.com/Meerkatia/arche/tree/main/docs/examples/with-fons) are in the arche repository, and the full table is on the [fons page](/projects/fons/#with-arche).
+
 ## Add it to a repository
 
 ```yaml
