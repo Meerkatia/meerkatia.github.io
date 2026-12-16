@@ -15,6 +15,14 @@ description: "SQL을 바꿨을 때 함께 검토할 컬럼과 파일을 찾습�
 
 arche는 PR의 base 커밋과 head 커밋을 실행하지 않고 비교한 뒤, 변경이 영향을 줄 수 있는 다운스트림 SQL 컬럼, 테이블, 파일을 댓글로 남깁니다. 다운스트림 컬럼마다 확인된 연결인지 추정인지 표시하므로, 리뷰어는 추정된 것부터 살펴보면 됩니다.
 
+## fons와 함께: 회사 정의대로 답하는 AI
+
+<figure>
+  <img src="/assets/arche/same-question-ko.png" alt="같은 질문을 세 번: fons만 준 Claude는 활성 고객을 581, 2,592, 4,260명이라고 답했고, fons와 arche를 함께 준 Claude는 세 번 모두 1,834명이라고 답했습니다." loading="lazy">
+</figure>
+
+[fons](/ko/projects/fons/)는 AI 에이전트가 데이터를 읽기 전용으로 조회하게 해 주지만, 회사가 말하는 "활성 고객"이 무엇인지는 모릅니다. 그 정의는 SQL 코드에 있습니다. arche가 코드를 읽어 `fons-context.json`을 만들고, `fons mcp --context`가 세션을 시작할 때 이것을 에이전트에게 넘깁니다. 이런 질문 6개를 세 번씩 Claude Code(Sonnet 5.5)에 물었더니, fons만 준 경우 0/18, fons와 arche를 함께 준 경우 18/18이었고, 코드를 직접 읽은 셸 에이전트보다 입력 토큰이 약 절반이었습니다. TPC-H 데이터에 SQL 모델 200개인 저장소에서는 3/18 대 18/18이었고, 비용은 셸 에이전트의 절반이었습니다. [데모, 녹화, 한계](https://github.com/Meerkatia/arche/tree/main/docs/examples/with-fons#한국어)는 arche 저장소에, 전체 표는 [fons 페이지](/ko/projects/fons/)에 있습니다.
+
 ## 저장소에 추가하기
 
 ```yaml
