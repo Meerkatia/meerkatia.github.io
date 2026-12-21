@@ -28,8 +28,8 @@ entries:
   - id: models
     title: {ko: "SQL 변환 42문제의 정답 수와 비용", en: "Accuracy and cost on 42 text-to-SQL questions"}
     body:
-      ko: "자연어 질문을 SQL로 바꾸는 실험을 모델마다 3회씩 돌렸다. Claude Opus 5.5가 매번 38개로 가장 많이 맞혔고, GPT-4o-mini는 평균 37.3개를 Opus 비용의 약 1/61로 맞혔다. 순위보다 어떤 쿼리에서 틀렸는지가 더 많은 걸 알려 준다."
-      en: "Each model ran three times. Claude Opus 5.5 got 38 right every run. GPT-4o-mini averaged 37.3 at about 1/61 of the cost of Opus. The missed queries tell us more than the ranking."
+      ko: "자연어 질문을 SQL로 바꾸는 실험을 모델마다 3회씩 돌렸다. Claude Opus 5.5가 매번 38개로 점수가 가장 높았지만 2개는 고객 번호를 추측해 맞혔다. GPT-4o-mini는 평균 37.3개를 Opus 비용의 약 1/61로 맞혔다. 순위보다 어떤 쿼리에서 틀렸는지가 더 많은 걸 알려 준다."
+      en: "Each model ran three times. Claude Opus 5.5 scored 38 every run, two of them by guessing a customer id. GPT-4o-mini averaged 37.3 at about 1/61 of the cost of Opus. The missed queries tell us more than the ranking."
     columns: {ko: [모델, 평균 정답 (3회), 1회 비용], en: [Model, Mean correct (3 runs), Cost per run]}
     rows:
       - [Claude Opus 5.5, "38.0/42", "$0.147"]
