@@ -64,6 +64,15 @@ arche는 Agent Skill로도 쓸 수 있습니다. 저장소를 분석해 핵심 �
 
 설치한 뒤 저장소를 열고 `/arche:arche`를 실행하세요. Codex에서는 `$skill-installer https://github.com/Meerkatia/arche/tree/main/skills/arche`로 설치합니다. 샘플 저장소 두 곳의 결과는 [예시 리포트](https://meerkatia.github.io/arche/)에서 볼 수 있습니다.
 
+## 데이터 흐름: 원천 테이블에서 결과까지
+
+<figure>
+  <img src="/assets/arche/data-flow-ko.png" alt="dbt-labs/jaffle_shop_duckdb의 arche 지도, 데이터 흐름 탭: 위에 CSV 시드 3개(100·99·113행), 가운데 stg 모델 3개, 아래에 결과 테이블 customers와 orders. customers를 고르자 읽는 테이블 셋이 켜지고, 옆 패널에 models/customers.sql:42의 조인과 29줄의 집계가 나온다." loading="lazy">
+  <figcaption>dbt Labs의 DuckDB 예제 상점입니다. <code>customers</code>를 고르면 이 테이블이 읽는 테이블 셋이 켜지고, 조인과 집계가 있는 줄이 나옵니다.</figcaption>
+</figure>
+
+arche 1.11.0부터 SQL이나 dbt 파일이 테이블을 만드는 저장소는 지도에 **데이터 흐름** 탭이 생깁니다. 위에서 아래로 원천, 데이터를 바꾸는 모델, 더 읽는 곳이 없는 결과 테이블 순서로 카드를 놓습니다. 카드마다 그 SQL이 하는 일(조인, 집계, 필터, 누적·순위, 이름 바꿈)과 열 수, dbt 검사 수가 붙습니다. 카드를 누르면 데이터가 어디서 와서 어디로 가는지 켜지고, 단계마다 `파일:줄`이 나옵니다. arche는 SQL을 실행하지 않고 읽기만 하므로, 행 수는 dbt 시드처럼 저장소 안에 있는 CSV에만 붙습니다. 테이블이 40개를 넘으면 결과 테이블 하나와 그 테이블을 만드는 테이블로 열립니다. [jaffle_shop 지도](https://meerkatia.github.io/arche/gallery/jaffle_shop_duckdb/map.html#tables)를 비롯해 아래 갤러리 지도 모두에 이 탭이 있습니다.
+
 ## 실제 저장소 지도
 
 공개 저장소 네 곳(dbt 프로젝트 둘, FastAPI·React 앱, Python 라이브러리)을 arche 스킬로 그린 지도입니다. 브라우저에서 바로 열리고, 흐름·검색·컬럼 경로를 눌러 볼 수 있습니다. 그림은 지도의 **내보내기 › 공유 카드**로 만든 1200×630 이미지로, 게시물이나 링크 미리보기에 그대로 쓸 수 있습니다.
