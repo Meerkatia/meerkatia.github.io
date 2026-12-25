@@ -11,6 +11,7 @@ layout: base
     <h1>{{ t.name }}</h1>
     {% if t.slogan %}<p class="doc-slogan">{{ t.slogan[lang] }}</p>{% endif %}
     <p class="doc-dek">{{ t.tagline[lang] }}</p>
+    {% if t.directory %}<p class="doc-listed">{% if lang == 'ko' %}Claude 플러그인 디렉터리에 올라 있습니다.{% else %}Listed in the Claude plugin directory.{% endif %}</p>{% endif %}
     <p class="tool-links">{% for l in t.links %}<a href="{{ l.url }}">{% if lang == "ko" and l.ko %}{{ l.ko }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</p>
     {% if page.project == 'arche' %}<p><a href="{{ pre }}/impact/">{% if lang == 'ko' %}설치 없이 SQL 한 줄 바꿔보기 →{% else %}Try a SQL change without installing arche →{% endif %}</a></p>{% else %}<p><a href="{{ pre }}/play/{{ page.project }}/">{% if lang == 'ko' %}에이전트와 나눈 대화 예시 보기 →{% else %}See a sample agent conversation →{% endif %}</a></p>{% endif %}
     {% include quickstart.html %}

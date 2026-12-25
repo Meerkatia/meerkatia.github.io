@@ -5,10 +5,14 @@ line:
 promise: {en: "Check what your AI built. Then trust it.", ko: "AI가 바꾼 코드와 데이터를, 믿기 전에 확인한다"}
 intro: {"en": "Trace a SQL edit to the reports it affects. Query the source data, rerun a pipeline or review an app before release.", "ko": "SQL을 고친 뒤 어떤 보고서가 달라지는지 추적하세요. 원본 데이터를 조회하고 배치를 다시 돌리거나, 출시 전에 앱 코드를 점검할 수도 있습니다."}
 
+listed: { en: "arche and fons are listed in the Claude plugin directory.", ko: "arche와 fons는 Claude 플러그인 디렉터리에 올라 있습니다." }
+
 caption: {"en": "In this setup, fons holds the database credentials and applies each source’s access rules before returning results to the agent.", "ko": "이 구성에서는 fons가 DB에 접속합니다. 에이전트는 소스별 접근 정책과 마스킹 규칙을 적용한 결과를 받습니다."}
 
+# directory: the tool is published in the Claude plugin directory. Set it only after the listing is live.
 tools:
   - id: arche
+    directory: true
     prompt: { en: "Trace one request from entry point to output and show me the source lines.", ko: "요청 하나가 들어와 결과가 나올 때까지의 경로를 소스 줄 번호와 함께 보여 줘." }
     place: { en: "Map Room", ko: "지도실" }
     job: { en: "Cartographer", ko: "지도 제작자" }
@@ -31,6 +35,7 @@ tools:
     app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/Meerkatia/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
 
   - id: fons
+    directory: true
     prompt: { en: "Which sources are registered? Show me table names only.", ko: "등록된 데이터 소스와 테이블 이름만 알려 줘." }
     place: { en: "Aqueduct", ko: "수도교" }
     job: { en: "Water engineer", ko: "수도교 기술자" }
