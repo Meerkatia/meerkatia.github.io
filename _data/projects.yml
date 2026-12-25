@@ -7,8 +7,10 @@ intro: {"en": "Trace a SQL edit to the reports it affects. Query the source data
 
 caption: {"en": "In this setup, fons holds the database credentials and applies each source’s access rules before returning results to the agent.", "ko": "이 구성에서는 fons가 DB에 접속합니다. 에이전트는 소스별 접근 정책과 마스킹 규칙을 적용한 결과를 받습니다."}
 
+# directory: the tool's page in the Claude plugin directory. Set it only after the listing is live.
 tools:
   - id: arche
+    directory: "https://claude.ai/customize/plugins/id/ffecb998-8f41-4e4e-9cb8-878e61a57fce%40anthropic-plugin-directory"
     prompt: { en: "Trace one request from entry point to output and show me the source lines.", ko: "요청 하나가 들어와 결과가 나올 때까지의 경로를 소스 줄 번호와 함께 보여 줘." }
     place: { en: "Map Room", ko: "지도실" }
     job: { en: "Cartographer", ko: "지도 제작자" }
@@ -31,6 +33,7 @@ tools:
     app: { category: DeveloperApplication, os: "GitHub Actions", repo: "https://github.com/Meerkatia/arche", download: "https://github.com/marketplace/actions/arche-pr-impact", language: Python }
 
   - id: fons
+    directory: "https://claude.ai/customize/plugins/id/e044761c-67bf-45f4-bb14-0c6201fbfd35%40anthropic-plugin-directory"
     prompt: { en: "Which sources are registered? Show me table names only.", ko: "등록된 데이터 소스와 테이블 이름만 알려 줘." }
     place: { en: "Aqueduct", ko: "수도교" }
     job: { en: "Water engineer", ko: "수도교 기술자" }
@@ -55,6 +58,7 @@ tools:
     app: { category: DeveloperApplication, os: "macOS, Linux", repo: "https://github.com/Meerkatia/fons", download: "https://github.com/Meerkatia/fons/releases", language: Go }
 
   - id: de-arsenal
+    directory: "https://claude.ai/customize/plugins/id/93784b61-7fd3-47f6-9cda-2edc4135577e%40anthropic-plugin-directory"
     prompt: { en: "Run the sample CSV pipeline twice in a new folder. Compare row counts.", ko: "새 폴더에서 샘플 CSV를 두 번 처리하고 행 수를 비교해 줘." }
     place: { en: "Workshop", ko: "공방" }
     job: { en: "Craftsperson", ko: "공방장" }

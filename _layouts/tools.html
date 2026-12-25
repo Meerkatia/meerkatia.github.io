@@ -9,6 +9,8 @@ layout: base
     <h1>{{ d.line[lang] }}</h1>
     <p class="promise">{{ d.promise[lang] }}</p>
     <p>{{ d.intro[lang] }}</p>
+    {%- assign listed = d.tools | where_exp: "t", "t.directory" %}
+    <p>{% for t in listed %}{% unless forloop.first %}{% if forloop.last and lang != "ko" %} and {% else %}, {% endif %}{% endunless %}<a href="{{ t.directory }}">{{ t.name }}</a>{% endfor %}{% if lang == "ko" %}은 Claude 플러그인 디렉터리에 올라 있습니다.{% else %} are listed in the Claude plugin directory.{% endif %}</p>
     <div class="jump">
       <a href="#install">{% if lang == "ko" %}에이전트에 설치{% else %}Install for your agent{% endif %}</a>
       <a href="#playground">{% if lang == "ko" %}스킬 대화 예시{% else %}See sample prompts{% endif %}</a>
