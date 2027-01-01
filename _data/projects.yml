@@ -15,18 +15,19 @@ tools:
     place: { en: "Map Room", ko: "지도실" }
     job: { en: "Cartographer", ko: "지도 제작자" }
     meerkat: { en: "Tabula", ko: "타불라" }
-    question: { en: "Which columns does my change affect?", ko: "내 코드가 어떤 컬럼에 영향을 줄까?" }
+    question: { en: "Where do I start reading this code?", ko: "이 코드는 어디부터 읽어야 할까?" }
     environment: "Claude Code · Python 3.9+"
     hint: { en: "Open a repository and run /arche:arche.", ko: "저장소를 열고 /arche:arche를 실행하세요." }
     name: arche
-    role: {"en": "SQL impact", "ko": "변경 추적"}
+    role: {"en": "Code maps", "ko": "코드 지도"}
     slogan: { en: "Change one line of SQL. See what it affects.", ko: "SQL 한 줄을 바꾸면, 어디에 영향이 가는지 본다" }
-    tagline: {"en": "Trace a SQL edit to the columns and files that depend on it.", "ko": "SQL을 바꿨을 때 함께 검토할 컬럼과 파일을 찾습니다."}
+    tagline: {"en": "Map a repository in the browser, and trace a SQL edit to the columns and files that depend on it.", "ko": "저장소의 지도를 브라우저에서 그리고, SQL을 바꿨을 때 함께 검토할 컬럼과 파일을 찾습니다."}
     body: {"en": "The GitHub Action comments on pull requests and distinguishes verified links from inferred ones. The local skill maps dependencies back to source lines.", "ko": "GitHub Action은 PR 댓글에 직접 확인한 연결과 추정한 연결을 구분해 표시합니다. 로컬 스킬로 분석하면 각 연결의 근거가 되는 코드 줄을 볼 수 있습니다."}
     install: |-
       /plugin marketplace add Meerkatia/skills
       /plugin install arche@meerkatia
     links:
+      - { label: Map a repo in the browser, ko: 브라우저에서 지도 그리기, url: "https://meerkatia.github.io/arche/web/" }
       - { label: GitHub, url: "https://github.com/Meerkatia/arche" }
       - { label: Example reports, ko: 예시 리포트, url: "https://meerkatia.github.io/arche/" }
       - { label: Marketplace, ko: 마켓플레이스, url: "https://github.com/marketplace/actions/arche-pr-impact" }
@@ -45,7 +46,7 @@ tools:
     role: {"en": "SQL queries", "ko": "데이터 조회"}
     slogan: { en: "Query anything. One binary.", ko: "무엇이든 조회한다. 바이너리 하나로" }
     tagline: {"en": "Join a CSV and a database table in one SQL query.", "ko": "CSV와 데이터베이스 테이블을 SQL 한 문장으로 조인합니다."}
-    body: {"en": "Register sources with the CLI. The MCP server gives agents read-only access with source-specific limits and masking.", "ko": "CLI에 파일과 DB를 등록합니다. 에이전트가 MCP로 조회할 때는 소스마다 읽을 수 있는 테이블과 가릴 컬럼을 정할 수 있습니다."}
+    body: {"en": "Register files and databases with the CLI, including Iceberg catalogs and Kafka offsets. The MCP server gives agents read-only access with source-specific limits and masking.", "ko": "CLI에 파일과 DB를 등록합니다. Iceberg 카탈로그와 Kafka 오프셋도 읽습니다. 에이전트가 MCP로 조회할 때는 소스마다 읽을 수 있는 테이블과 가릴 컬럼을 정할 수 있습니다."}
     install: |-
       brew tap Meerkatia/fons https://github.com/Meerkatia/fons
       brew install Meerkatia/fons/fons
@@ -88,13 +89,13 @@ tools:
     job: { en: "Lookout", ko: "파수꾼" }
     meerkat: { en: "Custos", ko: "쿠스토스" }
     question: { en: "Is my app safe to launch?", ko: "이 앱을 지금 출시해도 될까?" }
-    environment: "Codex CLI · Python 3"
+    environment: "Claude Code · Codex CLI · Python 3"
     hint: { en: "Check for installed, enabled. Start a new thread in the app folder.", ko: "installed, enabled를 확인하고 앱 폴더에서 새 대화를 여세요." }
     name: guardmeerkat
     role: {"en": "Security review", "ko": "보안 점검"}
     slogan: { en: "Your AI built an app. Is it safe to ship?", ko: "AI가 앱을 만들었다. 지금 출시해도 될까?" }
     tagline: {"en": "Review app code and agent skills for exposed secrets and access issues.", "ko": "앱 코드와 스킬에서 키 노출과 접근 권한 문제를 점검합니다."}
-    body: {"en": "The agent checks scanner findings against the code and suggests fixes. Confirm deployment settings separately when the repository lacks that information.", "ko": "에이전트가 검사 결과를 코드와 대조해 근거와 수정 방법을 알려 줍니다. 저장소에 없는 운영 설정은 따로 확인해야 합니다."}
+    body: {"en": "The agent checks scanner findings against the code and suggests fixes. In Claude Code, a hook asks before a tool call sends out a secret. Confirm deployment settings separately when the repository lacks that information.", "ko": "에이전트가 검사 결과를 코드와 대조해 근거와 수정 방법을 알려 줍니다. Claude Code에서는 비밀 값을 밖으로 보내는 도구 호출 전에 먼저 물어봅니다. 저장소에 없는 운영 설정은 따로 확인해야 합니다."}
     install: |-
       codex plugin marketplace add Meerkatia/skills
       codex plugin add guardmeerkat@meerkatia
