@@ -20,5 +20,17 @@
   en: Run the batch twice. Both outputs contain three orders totaling $159.49.
 - id: guardmeerkat
   label: guardmeerkat
-  ko: 샘플 코드에서 브라우저에 노출될 수 있는 환경 변수를 찾아 출시 보류를 권고합니다.
-  en: The scanner flags a public environment variable in the sample dashboard and recommends holding the release.
+  ko: 샘플 코드에서 브라우저로 새는 Stripe 키를 찾아 NO-GO를 냅니다. 고친 뒤 다시 스캔하면 GO입니다.
+  en: The scan finds a Stripe key that would ship to the browser and answers NO-GO. After the fix it answers GO.
+- id: fons-join
+  label: fons · join
+  ko: CSV 파일과 SQLite DB를 쿼리 하나로 조인합니다. 이메일은 가려집니다.
+  en: Join a CSV file and a SQLite database in one query. Emails stay masked.
+- id: resume
+  label: de arsenal · resume
+  ko: API 80페이지를 받다가 죽인 뒤 같은 명령으로 이어서 받습니다. 중복 없이 80,000행입니다.
+  en: Kill a run partway through 80 API pages, then finish it with the same command. 80,000 rows, no duplicates.
+- id: libra
+  label: de arsenal · libra
+  ko: 필터 한 줄을 지우면 행 수는 그대로인데 매출이 3억 9천만 늘어납니다.
+  en: Removing one filter keeps the row count and adds 393 million to revenue.

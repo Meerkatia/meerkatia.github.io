@@ -1,0 +1,6 @@
+name: orders
+source:
+  type: rest
+  url: http://127.0.0.1:8765/orders
+  pagination: { mode: page, param: page }
+sink: { type: parquet, path: data/orders }

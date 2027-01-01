@@ -8,30 +8,34 @@ folder = Path(__file__).resolve().parents[2]/'assets/terminal'
 regular=ImageFont.truetype('DejaVuSansMono.ttf',22)
 bold=ImageFont.truetype('DejaVuSansMono-Bold.ttf',22)
 small=ImageFont.truetype('DejaVuSansMono.ttf',18)
-names={'claude':'Claude Code','codex':'Codex CLI','arche':'arche','fons':'fons','de-arsenal':'de arsenal','guardmeerkat':'guardmeerkat'}
+names={'claude':'Claude Code','codex':'Codex CLI','arche':'arche','fons':'fons','de-arsenal':'de arsenal','guardmeerkat':'guardmeerkat','fons-join':'fons','resume':'de arsenal','libra':'libra','tablemate':'guardmeerkat'}
 
 def frame(view,name):
-    im=Image.new('RGB',(1110,104+31*view.lines),'#16232e')
+    width=max(1110,round(72+view.columns*regular.getlength('a')))
+    im=Image.new('RGB',(width,104+31*view.lines),'#16232e')
     pen=ImageDraw.Draw(im)
-    pen.rectangle((0,0,1110,65),fill='#213441')
+    pen.rectangle((0,0,width,65),fill='#213441')
     pen.rounded_rectangle((34,16,76,50),radius=7,fill='#ffbe85')
     pen.text((42,18),'>_',font=bold,fill='#16232e')
     pen.text((92,18),names[name],font=bold,fill='#fff5ea')
-    pen.text((1070,33),'meerkatia  /  bash',font=small,fill='#b7cbd5',anchor='rm')
+    pen.text((width-40,33),'meerkatia  /  bash',font=small,fill='#b7cbd5',anchor='rm')
     for i,row in enumerate(view.display):
         line=row.rstrip()
         ink='#d1dfe6'
         if line.startswith('$'): ink='#ffcb99'
-        elif any(x in line for x in ['NO-GO','critical','Secret exposed']): ink='#ff947f'
-        elif any(x in line for x in ['Installed plugin','Added plugin','159.49','176.49','inferred','2   2','Added marketplace']): ink='#7fe2bc'
+        elif line.startswith('  fixed'): ink='#7fe2bc'
+        elif line.startswith('-  ') or 'Killed' in line or any(x in line for x in ['critical','Secret exposed']) or ('NO-GO' in line and 'GO' not in line.replace('NO-GO','')): ink='#ff947f'
+        elif any(x in line for x in ['Installed plugin','Added plugin','159.49','176.49','inferred','2   2','Added marketplace','After: GO',': GO','fixed 1','80000','likely models','masked:','revenue  ']): ink='#7fe2bc'
         pen.text((36,86+31*i),line,font=regular,fill=ink)
     x,y=36+view.cursor.x*regular.getlength('a'),90+view.cursor.y*31
     pen.rectangle([x,y,x+10,y+21],fill='#ffbe85')
     return im
 
-for path in folder.glob('*.cast'):
+import sys
+for path in sorted(folder.glob('*.cast')):
+    if sys.argv[1:] and path.stem not in sys.argv[1:]: continue
     head,*events=map(json.loads,path.read_text().splitlines())
-    view=pyte.Screen(head['width'],max(head['height'], {'guardmeerkat':23, 'de-arsenal':24,'fons':17}.get(path.stem,0)))
+    view=pyte.Screen(head['width'],max(head['height'], {'de-arsenal':24,'fons':17}.get(path.stem,0)))
     stream=pyte.Stream(view)
     times=[]; frames=[]
     for t,_,data in events:
